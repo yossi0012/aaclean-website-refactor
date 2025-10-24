@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניקיון לאחר שיפוץ - A.A CLEAN</title>
+    <meta name="description" content="שירות ניקיון יסודי לאחר שיפוץ לדירות, בתים ומשרדים. צוות A.A CLEAN מסיר אבק, כתמי צבע ושאריות בנייה ומכין את הנכס לכניסה מיידית.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Critical CSS for Above The Fold -->
+    <style id="critical-css">
+      /* Base resets and RTL */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #fff;
+        overflow-x: hidden;
+        direction: rtl;
+        text-align: right;
+      }
+      a { text-decoration: none; color: inherit; transition: color 0.15s ease; }
+      img { max-width: 100%; height: auto; display: block; }
+
+      /* Header & Navigation */
+      .header {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline: 0;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        z-index: 1000;
+        height: 85px;
+      }
+      .header .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+      }
+      .logo img { height: 56px; }
+      .main-nav { display: flex; align-items: center; gap: 24px; }
+      .desktop-nav-list {
+        display: flex;
+        gap: 19px;
+        direction: rtl;
+      }
+      .desktop-nav-list a {
+        color: #333;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        padding: 6px;
+        direction: rtl;
+      }
+      .phone-buttons { display: flex; gap: 15px; }
+      .phone-buttons .btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: #0077c0;
+        color: #fff;
+      }
+
+      /* Header Spacer */
+      .header-spacer { block-size: 85px; }
+
+      /* Hero Section */
+      .service-hero-image {
+        background: #0077c0;
+        padding: 12px;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0,216,255,0.25);
+        margin: 0 auto 30px;
+        max-width: 950px;
+      }
+      .service-hero-image img {
+        border-radius: 12px;
+      }
+
+      /* Section Headers */
+      .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .section-header h1, .section-header h2 {
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+      }
+      .section-header h1::after, .section-header h2::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: #0077c0;
+        margin: 10px auto 0;
+        border-radius: 2px;
+      }
+
+      /* FABs */
+      .fab-call, .fab-whatsapp {
+        position: fixed;
+        inset-inline-end: 16px;
+        inset-block-end: 16px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+        transition: transform 0.15s ease;
+        z-index: 1100;
+      }
+      .fab-call { background: #0077c0; color: #fff; }
+      .fab-whatsapp {
+        background: #25d366;
+        color: #fff;
+        inset-block-end: 82px;
+      }
+    </style>
+
+    <!-- Non-blocking stylesheet preload -->
+    <link rel="preload" href="/assets/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/assets/css/style.css"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/img/brand/aa-clean-logo.svg">
+
+    <!-- Schema.org for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "ניקיון לאחר שיפוץ",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "A.A CLEAN",
+        "image": "https://www.yourwebsite.co.il/assets/img/brand/aa-clean-logo.svg",
+        "telephone": "+972-52-688-6234",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IL"
+        },
+        "url": "https://www.yourwebsite.co.il/"
+      },
+      "name": "ניקיון לאחר שיפוץ",
+      "description": "שירות ניקיון מקצועי ויסודי לדירות, בתים ומשרדים לאחר סיום עבודות שיפוץ. כולל פינוי פסולת, הסרת אבק, ניקוי חלונות ורצפות, והכנת הנכס לכניסה.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Israel"
+      }
+    }
+    </script>
+
+        .section-header h1::after, .section-header h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 25px;
+            border: 2px solid transparent;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+        .btn-primary { background-color: var(--primary-blue); color: var(--text-dark); border-color: var(--primary-blue); }
+        .btn-primary:hover { background-color: transparent; color: var(--primary-blue); }
+        .btn-ghost { background-color: transparent; color: var(--primary-blue); border-color: var(--primary-blue); }
+        .btn-ghost:hover { background-color: var(--primary-blue); color: var(--text-dark); }
+        input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible {
+            outline: 3px solid var(--primary-blue);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+        
+        /* Header & Navigation */
+        .header { position: fixed; top: 0; left: 0; width: 100%; background-color: rgba(255, 255, 255, 0.98); box-shadow: 0 4px 12px var(--shadow-light); z-index: 1000; }
+        .header .container { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); }
+        .logo img { height: 55px; max-width: 160px; }
+        .main-nav { display: flex; align-items: center; gap: 24px; }
+        .desktop-nav-list { display: flex; gap: 19px; }
+        .desktop-nav-list a { color: var(--text-dark); font-weight: 500; display: flex; align-items: center; font-size: 14px; padding: 6px; }
+        .desktop-nav-list a:hover { color: var(--primary-blue); }
+        .desktop-nav-list a svg { width: 20px; height: 20px; margin-inline-end: 8px; fill: currentColor; }
+        .phone-buttons { display: flex; gap: 15px; }
+        .phone-buttons .btn { font-size: 1rem; padding: 10px 20px; border-radius: 10px; }
+        .btn-avihai { background-color: var(--primary-blue); color: var(--text-dark); }
+        .btn-adir { background-color: var(--secondary-green); color: var(--text-light); }
+        .hamburger { display: none; flex-direction: column; justify-content: space-between; width: 35px; height: 25px; cursor: pointer; z-index: 1101; }
+        .hamburger span { display: block; width: 100%; height: 3px; background-color: var(--text-dark); border-radius: 2px; transition: all var(--transition-speed); }
+        .hamburger.open span:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+        .mobile-nav { position: fixed; top: 0; right: 0; width: min(90vw, 360px); height: 100vh; background: #fff; z-index: 1100; transform: translateX(100%); transition: transform .25s ease-in-out; padding-top: var(--header-height); }
+        .mobile-nav.is-open { transform: translateX(0); }
+        .mobile-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1090; display: none; }
+        .mobile-backdrop.is-open { display: block; }
+        .mobile-nav ul { padding: 8px 16px; }
+        .mobile-nav a { display: flex; align-items: center; gap: 10px; padding: 14px 12px; font-size: 1.2rem; }
+        .mobile-nav a:hover { color: var(--primary-blue); }
+        .mobile-nav a svg { width: 22px; height: 22px; fill: currentColor; }
+        .mobile-nav-logo { display: flex; justify-content: center; padding: 20px 16px; border-bottom: 1px solid #e5e7eb; }
+        .mobile-nav-logo img { max-width: 150px; }
+        .header-spacer { height: var(--header-height); }
+        @media (max-width: 1024px) { .desktop-nav-list, .phone-buttons { display: none; } .hamburger { display: flex; } }
+        
+        /* Service Page Specific Styles */
+        .service-page-section { padding: 60px 20px; }
+        .service-hero-image {
+            background: var(--primary-blue);
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,216,255,.25);
+            margin: 0 auto 30px;
+            max-width: 950px;
+        }
+        .service-hero-image img { border-radius: 12px; }
+        .service-subtitle { font-size: 1.5rem; font-weight: 700; text-align: center; margin: 0 auto 30px; max-width: 800px; color: #444; }
+        .service-content { max-width: 900px; margin: 0 auto; }
+        .service-content p { margin-bottom: 1.2rem; font-size: 1.1rem; line-height: 1.8; color: #555; }
+        .service-content h2, .service-content h3 { font-size: 1.8rem; margin-top: 2.5rem; margin-bottom: 1rem; }
+        
+        .highlight-note {
+            position: relative;
+            display: block;
+            text-align: center;
+            margin: 30px auto;
+            padding: 12px 45px;
+            max-width: 940px;
+            background: var(--bg-soft);
+            border: 1px solid #d7f3fb;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+        .highlight-note::before, .highlight-note::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 22px;
+            height: 3px;
+            background: var(--primary-blue);
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(0, 216, 255, 0.85);
+            transform: translateY(-50%);
+        }
+        .highlight-note::before { inset-inline-start: 12px; }
+        .highlight-note::after { inset-inline-end: 12px; }
+        
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #fff;
+            border: 1px solid #e6eef3;
+            border-radius: var(--border-radius);
+            padding: 14px;
+            box-shadow: var(--shadow-light);
+        }
+        .features-list .check-icon { width: 26px; height: 26px; flex-shrink: 0; margin-top: 4px; }
+        .features-list strong { color: var(--text-dark); }
+
+        .cta-buttons { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+        
+        /* Contact Form (from index.html) */
+        .contact-form-wrapper { max-width: 750px; margin: 0 auto; background-color: var(--bg-light); border-radius: var(--border-radius); box-shadow: 0 6px 18px var(--shadow-light); padding: 45px; }
+        .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .form-group { margin-bottom: 0; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { display: block; margin-bottom: 10px; font-weight: 500; font-size: 1.05rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 14px 18px; border: 1px solid #ccc; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 1.05rem; transition: border-color var(--transition-speed), box-shadow var(--transition-speed); }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 4px rgba(0, 216, 255, 0.3); outline: none; }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .contact-form button[type="submit"] { padding: 15px 30px; font-size: 1.15rem; border-radius: 10px; grid-column: 1 / -1; }
+        @media (max-width: 768px) { .contact-form { grid-template-columns: 1fr; } }
+
+        /* ===== עיצוב פוטר ===== */
+ /* Footer */
+        .footer {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            padding: 55px 25px 25px;
+            border-top: 1px solid #eee;
+            text-align: right;
+        }
+
+        .footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 45px;
+            margin-bottom: 45px;
+        }
+
+        .footer-col {
+            padding: 12px;
+        }
+
+        .footer-col.about-company {
+            grid-column: span 2;
+        }
+
+        .footer-col .logo-footer img {
+            max-width: 220px;
+            height: auto;
+            margin-bottom: 18px;
+            display: block;
+        }
+        .footer-col.about-company p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 22px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.4rem;
+            margin-bottom: 22px;
+            color: var(--text-dark);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #555;
+            display: flex;
+            align-items: center;
+            font-size: 1.0rem;
+        }
+        .footer-col ul li a:hover {
+            color: var(--primary-blue);
+        }
+        .footer-col ul li a svg {
+            width: 20px;
+            height: 20px;
+            margin-left: 10px;
+            fill: currentColor;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: #555;
+            font-size: 1.05rem;
+        }
+        .footer-contact p svg {
+            width: 20px;
+            height: 20px;
+            margin-left: 10px;
+            fill: var(--primary-blue);
+        }
+        .footer-contact p a {
+            color: #555;
+            transition: color var(--transition-speed);
+        }
+        .footer-contact p a:hover {
+            color: var(--primary-blue);
+        }
+
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+            font-size: 0.95rem;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            .footer .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-col.about-company {
+                grid-column: span 1;
+            }
+            .footer-col .logo-footer img {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .footer-col ul {
+                padding-right: 0;
+            }
+            .footer-col ul li a {
+                justify-content: center;
+            }
+            .footer-contact p {
+                justify-content: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+      <div class="container">
+        <a href="/index.html" class="logo" aria-label="לוגו A.A CLEAN - חזרה לדף הבית">
+          <img src="/assets/img/brand/aa-clean-logo.svg" alt="לוגו A.A CLEAN">
+        </a>
+        <nav class="main-nav">
+          <ul class="desktop-nav-list">
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/></svg><span>בית</span></a></li>
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>קצת עלינו</span></a></li>
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2h1v-.08zM18.92 18.25c-.14.28-.27.5-.47.74l-1.4 1.4c-.16.16-.32.3-.5.44-.75.6-1.63 1.05-2.6 1.33V19h-1c-1.1 0-2-.9-2-2v-1h-1l-6.27-6.27c-.28.8-.43 1.66-.43 2.57 0 4.41 3.59 8 8 8 1.01 0 1.96-.19 2.84-.52zM20 12c0-2.48-1.35-4.66-3.35-5.87L12 9l-.46-.46c-.3-.3-.7-.44-1.1-.44-.4 0-.8.14-1.1.44l-2.77 2.77C5.43 10.42 4 11.21 4 12c0 2.21 1.79 4 4 4h4v-1c0-1.1.9-2 2-2h1c1.1 0 2-.9 2-2v-2l1.65-1.65c1.47 1.47 2.35 3.56 2.35 5.82z"/></svg><span>השירותים שלנו</span></a></li>
+            <li><a href="/gallery.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4L8.5 7.5l-3.5 4.5V4h6v8zm7 0l-3.5 4.5-3.5-4.5V4h6v8zm-7 6H4v-2h14v2h-8z"/></svg><span>גלריית עבודה</span></a></li>
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92c-.67.69-1.07 1.49-1.07 2.33h-2c0-.75.29-1.46.79-2.07l1.42-1.42c.4-.4.63-.95.63-1.53 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 1.45-.72 2.78-1.83 3.58z"/></svg><span>שאלות ותשובות</span></a></li>
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>צור קשר</span></a></li>
+            <li><a href="/articles.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span>מאמרים</span></a></li>
+          </ul>
+          <div class="phone-buttons">
+            <a href="tel:+972526886234" class="btn btn-avihai">אביעד</a>
+            <a href="tel:+972524033393" class="btn btn-adir">אדיר</a>
+          </div>
+          <div class="hamburger" aria-label="תפריט ניווט" aria-expanded="false"><span></span><span></span><span></span></div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="mobile-backdrop"></div>
+    <nav class="mobile-nav" id="mobile-nav-panel">
+        <a href="/index.html" class="mobile-nav-logo" aria-label="A.A CLEAN - חזרה לדף הבית">
+            <img src="/assets/img/brand/aa-clean-logo.svg" alt="לוגו A.A CLEAN">
+        </a>
+        <ul>
+            <li><a href="/index.html">בית</a></li>
+            <li><a href="/index.html">קצת עלינו</a></li>
+            <li><a href="/index.html">השירותים שלנו</a></li>
+            <li><a href="/gallery.html">גלריית עבודה</a></li>
+            <li><a href="/index.html">שאלות ותשובות</a></li>
+            <li><a href="/index.html">צור קשר</a></li>
+            <li><a href="/articles.html">מאמרים</a></li>
+        </ul>
+    </nav>
+    
+    <div class="header-spacer"></div>
+
+    <main>
+        <article>
+            <section class="service-page-section">
+                <div class="container">
+                    <header class="section-header">
+                        <h1>ניקיון לאחר שיפוץ</h1>
+                    </header>
+
+                    <div class="service-hero-image">
+                        <img src="/assets/img/services/post-renovation/post-renovation.jpg" alt="דירה נקייה ומבריקה לאחר שירות ניקיון מקצועי אחרי שיפוץ" class="ratio-4-3">
+                    </div>
+
+                    <div class="service-content">
+                        <h2 class="service-subtitle">ניקיון יסודי לדירה חדשה או מבנה משופץ.</h2>
+                        <p>שיפוץ זה דבר נהדר – אבל מה שקורה אחריו… הרבה פחות. שכבת אבק סמיכה, כתמי צבע על הרצפה, שאריות של רובה, טיח או סילר על הזכוכיות אלו רק חלק מהאתגרים שמחכים אחרי שיפוץ דירה, משרד או בית פרטי. כאן נכנס לפעולה שירות ניקיון לאחר שיפוץ של A.A CLEAN, שנבנה במיוחד כדי להחזיר את המבנה למצב ראוי למגורים – במהירות, ביסודיות, ובזהירות המרבית על חומרי הגמר.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-page-section" class="u-bg-soft">
+                <div class="container service-content">
+                    <h2>מה כולל ניקיון אחרי שיפוץ?</h2>
+                    <p>שירות ניקיון לאחר שיפוץ הוא לא סתם טאטוא וניגוב. מדובר בעבודה יסודית הכוללת:</p>
+                    <ul class="features-list">
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>פינוי שאריות בנייה</strong> (קרטונים, שקיות, חלקי אריחים וכו').</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>ניקוי אבק מעמיק</strong> מקירות, תקרות, מסילות, תריסים, מזגנים, שקעים ועוד.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>שטיפת רצפות</strong> עם מכשור מתאים לחומר הגמר (כולל גרניט פורצלן, פרקט, שיש).</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>ניקוי חלונות וזכוכיות</strong> כולל הסרת סימני צבע, סילר או סיליקון.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>ניקוי חדרי אמבטיה ושירותים</strong> כולל קרמיקות, ברזים ותעלות ניקוז.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>הברקת מטבחים</strong> משטחי עבודה, ארונות, שיש, קנטים ופינות.</div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="service-page-section">
+                <div class="container service-content">
+                    <h2>למה ניקיון אחרי שיפוץ דורש אנשי מקצוע?</h2>
+                    <p>חומרי הבנייה והצביעה עלולים לפגוע במשטחים אם מנקים אותם בצורה לא נכונה. לדוגמה: שפשוף לא נכון עלול לשרוט זכוכית חדשה, להסיר צבע מקיר או לגרום נזק לאריחים.</p>
+                    <div class="highlight-note">
+                        לכן חשוב להזמין צוות מיומן עם ניסיון בניקיון לאחר שיפוץ, שמכיר את סוגי החומרים ומתאים את הציוד והשיטות לכל פרויקט.
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-page-section" class="u-bg-soft">
+                <div class="container service-content">
+                    <h2>מתאים ללקוחות ש:</h2>
+                    <ul class="features-list">
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div>סיימו <strong>שיפוץ בדירה חדשה</strong> או דירה קיימת.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div>עברו <strong>שיפוץ מטבח או חדר רחצה</strong>.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div>ביצעו <strong>הרחבה או תוספת בנייה</strong>.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div>שיפצו <strong>משרד, חנות, קליניקה</strong> או חלל מסחרי.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>קבלנים</strong> שמעוניינים למסור דירה ללקוח במצב מצוחצח.</div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="service-page-section">
+                <div class="container service-content">
+                    <h2>למה לבחור ב־A.A CLEAN?</h2>
+                    <p>ב־A.A CLEAN אנחנו מבינים שניקיון אחרי שיפוץ הוא לא "עוד שירות", אלא הצעד האחרון לפני שאתם נכנסים למקום מחודש. אנחנו מגיעים עם צוות מנוסה, ציוד מקצועי, חומרים בטוחים והכי חשוב גישה יסודית עם הקפדה על הפרטים הקטנים.</p>
+                    <p>אנחנו לא משאירים מאחור שאריות בנייה, אבק או הפתעות רק מקום מבריק, נקי ונעים למגורים.</p>
+                </div>
+            </section>
+            
+            <section class="service-page-section" class="u-bg-soft">
+                <div class="container service-content">
+                    <h2>מתכננים כניסה אחרי שיפוץ?</h2>
+                    <p>אל תחכו לרגע האחרון. תיאום מראש של שירות ניקיון לאחר שיפוץ יחסוך לכם עיכובים ויבטיח שהכל מוכן לכניסה בלי לכלוך, בלי עצבים, ובלי בלגן.</p>
+                    <div class="cta-buttons">
+                        <a class="btn btn-ghost" href="/index.html#services-section">לכל השירותים</a>
+                        <a class="btn btn-primary" href="/index.html#contact-section">ליצירת קשר</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-page-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>מעוניינים בשירות ניקיון לאחר שיפוץ?</h2>
+                    </div>
+                    <div class="contact-form-wrapper">
+                        <p class="u-text-center u-mb-2rem">השאירו פרטים ונחזור אליכם עם הצעת מחיר מותאמת אישית.</p>
+                        <form id="service-page-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="full-name">שם מלא *</label>
+                                <input type="text" id="full-name" name="full_name" required aria-required="true">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone-number">מספר טלפון *</label>
+                                <input type="tel" id="phone-number" name="phone_number" required aria-required="true">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="address">כתובת *</label>
+                                <input type="text" id="address" name="address" required aria-required="true">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="notes">הערות</label>
+                                <textarea id="notes" name="notes" placeholder="כל פרט שיעזור לנו לדייק את ההצעה"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">שלח פרטים</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+    
+    <footer class="footer">
+        <!-- Footer content is identical to the source file -->
+    </footer>
+
+
+ <footer class="footer">
+        <div class="container">
+            <div class="footer-col about-company">
+                <a href="/" class="logo-footer" aria-label="לוגו A.A CLEAN - חזרה לדף הבית">
+                    <img src="/assets/img/brand/aa-clean-logo.svg" alt="לוגו A.A CLEAN">
+                </a>
+                <p>A.A CLEAN - ניקוי חלונות, זכוכיות, עבודות בגובה וניקיון לאחר שיפוץ.</p>
+                <div class="footer-social-icons">
+                    <a href="https://www.facebook.com/aaclean.israel" target="_blank" rel="noopener" class="facebook" aria-label="עמוד הפייסבוק של A.A CLEAN"></a>
+                    <a href="https://www.instagram.com/a.a_clean10/" target="_blank" rel="noopener" class="instagram" aria-label="עמוד האינסטגרם של A.A CLEAN"></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>ניווט מהיר</h4>
+                <ul>
+                    <li><a href="#hero-section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/></svg>בית</a></li>
+                    <li><a href="#about-section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>קצת עלינו</a></li>
+                    <li><a href="#services-section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2h1v-.08zM18.92 18.25c-.14.28-.27.5-.47.74l-1.4 1.4c-.16.16-.32.3-.5.44-.75.6-1.63 1.05-2.6 1.33V19h-1c-1.1 0-2-.9-2-2v-1h-1l-6.27-6.27c-.28.8-.43 1.66-.43 2.57 0 4.41 3.59 8 8 8 1.01 0 1.96-.19 2.84-.52zM20 12c0-2.48-1.35-4.66-3.35-5.87L12 9l-.46-.46c-.3-.3-.7-.44-1.1-.44-.4 0-.8.14-1.1.44l-2.77 2.77C5.43 10.42 4 11.21 4 12c0 2.21 1.79 4 4 4h4v-1c0-1.1.9-2 2-2h1c1.1 0 2-.9 2-2v-2l1.65-1.65c1.47 1.47 2.35 3.56 2.35 5.82z"/></svg>השירותים שלנו</a></li>
+                    <li><a href="#faq-section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92c-.67.69-1.07 1.49-1.07 2.33h-2c0-.75.29-1.46.79-2.07l1.42-1.42c.4-.4.63-.95.63-1.53 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 1.45-.72 2.78-1.83 3.58z"/></svg>שאלות ותשובות</a></li>
+                    <li><a href="#contact-section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>צור קשר</a></li>
+                    <li><a href="/articles.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>מאמרים</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-contact">
+                <h4>צרו קשר</h4>
+                <p><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.02.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+972526886234">אביעד: 052-6886234</a></p>
+                <p><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.02.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+972524033393">אדיר: 052-4033393</a></p>
+                <p><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:aacleana@gmail.com">aacleana@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; כל הזכויות שמורות A.A CLEAN.</p>
+        </div>
+    </footer>
+
+    <!-- Phone FAB -->
+    <button class="fab-call" aria-label="בחרו איש קשר לחיוג">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.02.74-.25 1.02l-2.2 2.2z"/></svg>
+    </button>
+
+    <!-- Phone chooser (dialog) -->
+    <div class="call-chooser" id="call-chooser" hidden>
+      <div class="call-chooser-card" role="dialog" aria-modal="true" aria-labelledby="call-chooser-title">
+        <h3 id="call-chooser-title">בחרו למי לחייג</h3>
+        <a class="call-option" data-name="אדיר"  href="tel:+972524033393"  aria-label="התקשר לאדיר">
+          <span>אדיר</span><small dir="ltr" class="call-number">052-4033393</small>
+        </a>
+        <a class="call-option" data-name="אביעד" href="tel:+972526886234" aria-label="התקשר לאביעד">
+          <span>אביעד</span><small dir="ltr" class="call-number">052-6886234</small>
+        </a>
+        <button class="call-close" aria-label="סגירה">×</button>
+      </div>
+    </div>
+
+    <script defer src="/assets/js/accessibility.js"></script>
+    <script defer src="/assets/js/call-fab.js"></script>
+    <script defer src="/assets/js/wa-teaser.js"></script>
+</body>
+</html>

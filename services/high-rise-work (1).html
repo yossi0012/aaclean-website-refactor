@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>עבודות בגובה - A.A CLEAN</title>
+    <meta name="description" content="שירותי עבודות בגובה בסנפלינג ומנופים. A.A CLEAN מתמחה בניקוי חלונות, איטום, תיקוני צבע ועוד, עם צוות מוסמך ובטיחות מלאה.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Critical CSS for Above The Fold -->
+    <style id="critical-css">
+      /* Base resets and RTL */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #fff;
+        overflow-x: hidden;
+        direction: rtl;
+        text-align: right;
+      }
+      a { text-decoration: none; color: inherit; transition: color 0.15s ease; }
+      img { max-width: 100%; height: auto; display: block; }
+
+      /* Header & Navigation */
+      .header {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline: 0;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        z-index: 1000;
+        height: 85px;
+      }
+      .header .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+      }
+      .logo img { height: 56px; }
+      .main-nav { display: flex; align-items: center; gap: 24px; }
+      .desktop-nav-list {
+        display: flex;
+        gap: 19px;
+        direction: rtl;
+      }
+      .desktop-nav-list a {
+        color: #333;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        padding: 6px;
+        direction: rtl;
+      }
+      .phone-buttons { display: flex; gap: 15px; }
+      .phone-buttons .btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: #0077c0;
+        color: #fff;
+      }
+
+      /* Header Spacer */
+      .header-spacer { block-size: 85px; }
+
+      /* Hero Section */
+      .service-hero-image {
+        background: #0077c0;
+        padding: 12px;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0,216,255,0.25);
+        margin: 0 auto 30px;
+        max-width: 950px;
+      }
+      .service-hero-image img {
+        border-radius: 12px;
+      }
+
+      /* Section Headers */
+      .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .section-header h1, .section-header h2 {
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+      }
+      .section-header h1::after, .section-header h2::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: #0077c0;
+        margin: 10px auto 0;
+        border-radius: 2px;
+      }
+
+      /* FABs */
+      .fab-call, .fab-whatsapp {
+        position: fixed;
+        inset-inline-end: 16px;
+        inset-block-end: 16px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+        transition: transform 0.15s ease;
+        z-index: 1100;
+      }
+      .fab-call { background: #0077c0; color: #fff; }
+      .fab-whatsapp {
+        background: #25d366;
+        color: #fff;
+        inset-block-end: 82px;
+      }
+    </style>
+
+    <!-- Non-blocking stylesheet preload -->
+    <link rel="preload" href="/assets/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/assets/css/style.css"></noscript>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/img/brand/aa-clean-logo.svg">
+
+    <!-- Schema.org for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "עבודות בגובה",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "A.A CLEAN",
+        "image": "https://www.yourwebsite.co.il/assets/img/brand/aa-clean-logo.svg",
+        "telephone": "+972-52-688-6234",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IL"
+        },
+        "url": "https://www.yourwebsite.co.il/"
+      },
+      "name": "עבודות בגובה",
+      "description": "פתרונות מקצועיים לעבודות גובה, כולל ניקוי חזיתות, איטום, תיקונים ותליית שלטים באמצעות סנפלינג וציוד ייעודי.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Israel"
+      }
+    }
+    </script>
+
+</head>
+<body>
+
+    <header class="header">
+      <div class="container">
+        <a href="/index.html" class="logo" aria-label="לוגו A.A CLEAN - חזרה לדף הבית">
+          <img src="/assets/img/brand/aa-clean-logo.svg" alt="לוגו A.A CLEAN">
+        </a>
+        <nav class="main-nav">
+          <ul class="desktop-nav-list">
+            <li><a href="/index.html#hero-section"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/></svg><span>בית</span></a></li>
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>קצת עלינו</span></a></li>
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2h1v-.08zM18.92 18.25c-.14.28-.27.5-.47.74l-1.4 1.4c-.16.16-.32.3-.5.44-.75.6-1.63 1.05-2.6 1.33V19h-1c-1.1 0-2-.9-2-2v-1h-1l-6.27-6.27c-.28.8-.43 1.66-.43 2.57 0 4.41 3.59 8 8 8 1.01 0 1.96-.19 2.84-.52zM20 12c0-2.48-1.35-4.66-3.35-5.87L12 9l-.46-.46c-.3-.3-.7-.44-1.1-.44-.4 0-.8.14-1.1.44l-2.77 2.77C5.43 10.42 4 11.21 4 12c0 2.21 1.79 4 4 4h4v-1c0-1.1.9-2 2-2h1c1.1 0 2-.9 2-2v-2l1.65-1.65c1.47 1.47 2.35 3.56 2.35 5.82z"/></svg><span>השירותים שלנו</span></a></li>
+            <li><a href="/gallery.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4L8.5 7.5l-3.5 4.5V4h6v8zm7 0l-3.5 4.5-3.5-4.5V4h6v8zm-7 6H4v-2h14v2h-8z"/></svg><span>גלריית עבודה</span></a></li>
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92c-.67.69-1.07 1.49-1.07 2.33h-2c0-.75.29-1.46.79-2.07l1.42-1.42c.4-.4.63-.95.63-1.53 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 1.45-.72 2.78-1.83 3.58z"/></svg><span>שאלות ותשובות</span></a></li>
+            <li><a href="/index.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>צור קשר</span></a></li>
+            <li><a href="/articles.html"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span>מאמרים</span></a></li>
+         </ul>
+          <div class="phone-buttons">
+            <a href="tel:+972526886234" class="btn btn-avihai">אביעד</a>
+            <a href="tel:+972524033393" class="btn btn-adir">אדיר</a>
+          </div>
+          <div class="hamburger" aria-label="תפריט ניווט" aria-expanded="false"><span></span><span></span><span></span></div>
+        </nav>
+      </div>
+    </header>
+
+   <div class="mobile-backdrop"></div>
+<nav class="mobile-nav" id="mobile-nav-panel">
+  <a href="/index.html" class="mobile-nav-logo" aria-label="A.A CLEAN - חזרה לדף הבית">
+    <img src="/assets/img/brand/aa-clean-logo.svg" alt="לוגו A.A CLEAN">
+  </a>
+  <ul>
+    <li><a href="/index.html">בית</a></li>
+    <li><a href="/index.html">קצת עלינו</a></li>
+    <li><a href="/index.html">השירותים שלנו</a></li>
+    <li><a href="/gallery.html">גלריית עבודה</a></li>
+    <li><a href="/index.html">שאלות ותשובות</a></li>
+    <li><a href="/index.html">צור קשר</a></li>
+    <li><a href="/articles.html">מאמרים</a></li>
+  </ul>
+</nav>
+
+    
+    <div class="header-spacer"></div>
+
+    <main>
+        <article>
+            <section class="service-page-section">
+                <div class="container">
+                    <header class="section-header">
+                        <h1>עבודות בגובה</h1>
+                    </header>
+
+                    <div class="service-hero-image">
+                        <img src="/assets/img/services/high-rise-work/high-rise-work.jpg" alt="צוות מבצע עבודות תחזוקה בגובה על בניין משרדים" class="ratio-4-3">
+                    </div>
+
+                    <div class="service-content">
+                        <h2 class="service-subtitle">פתרונות מקצועיים לכל משימה שלא ניתן לבצע מהקרקע.</h2>
+                        <p>בעולם הנדל"ן המודרני – בין אם מדובר במגדלי מגורים, מבני משרדים, מתקני תעשייה או מרכזים מסחריים – יש לא מעט פעולות תחזוקה שדורשות עבודות בגובה: ניקוי חלונות חיצוניים, הסרת אבנית, טיפול באיטום, תליית שלטים, צביעה חיצונית, ניקוי חזיתות, טיפול בקירות מסך ועוד. ב־A.A CLEAN אנחנו מתמחים בביצוע עבודות בגובה באמצעות סנפלינג, מנופים וציוד ייעודי, תוך עמידה בכל תקני הבטיחות הדרושים, וללא פשרות על איכות הביצוע.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-page-section" class="u-bg-soft">
+                <div class="container service-content">
+                    <h2>אילו סוגי עבודות בגובה אנחנו מבצעים?</h2>
+                    <ul class="features-list">
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>ניקוי חלונות וזכוכיות בגובה</strong>, כולל קומות גבוהות במיוחד.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>ניקוי חזיתות מבנים</strong> – זכוכית, אלומיניום, אבן, שיש או חיפוי אחר.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>עבודות איטום בגובה</strong> – תיקוני סיליקון, סדקים, יריעות איטום חיצוניות.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>תיקוני צבע, טיח</strong> או קירות חיצוניים.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>תליית שלטים</strong> ואלמנטים פרסומיים למבנים גבוהים.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>טיפול בקירות מסך</strong>, גגות, קולטנים ואלמנטים חיצוניים נוספים.</div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="service-page-section">
+                <div class="container service-content">
+                    <h2>למה עבודות בגובה מחייבות חברה מוסמכת?</h2>
+                    <p>עבודה בגובה היא תחום מסוכן שדורש ידע, ניסיון, ציוד ייעודי ואישורים. עובד לא מוסמך עלול לסכן את עצמו ואת הסובבים, ולגרום לנזק למבנה או לחשוף את המזמין לאחריות משפטית. אנו מבצעים כל עבודה בגובה תוך הקפדה על:</p>
+                     <ul class="features-list">
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div>שימוש ב־<strong>ציוד סנפלינג ומנופים מקצועיים</strong>.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>עובדים מוסמכים לעבודה בגובה</strong> בעלי תעודות בתוקף.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>ביטוחים מלאים</strong> – כולל צד ג' ואחריות מקצועית.</div>
+                        </li>
+                         <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>עמידה בתקני הבטיחות</strong> הישראלים לפי דרישות משרד העבודה.</div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="service-page-section" class="u-bg-soft">
+                <div class="container service-content">
+                    <h2>למי מיועד השירות?</h2>
+                    <ul class="features-list">
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>ועדי בתים</strong> המעוניינים בתחזוקה שוטפת של המבנה.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>קבלנים, חברות ניהול</strong> ויזמים.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>בעלי נכסים מסחריים</strong> עם חזיתות זכוכית או שילוט.</div>
+                        </li>
+                        <li>
+                            <svg class="check-icon" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="#25D366" stroke-width="3"/><path d="M7 13.5L11 17.5L19 9.5" stroke="#25D366" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div><strong>לקוחות פרטיים</strong> עם בתים גבוהים, קירות חיצוניים מורכבים או קווי מתאר לא סטנדרטיים.</div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section class="service-page-section">
+                <div class="container service-content">
+                    <h2>למה לבחור ב־A.A CLEAN?</h2>
+                    <p>אנחנו לא עוד חברה שמבצעת עבודות בגובה – אנחנו צוות מיומן שמבין את המורכבות, מכבד את הסביבה, ושומר על הבניין כאילו היה שלנו. עם ניסיון במאות עבודות גובה, ציוד איכותי וראייה כוללת של הפרויקט – אנחנו לא רק מגיעים למקומות שאחרים לא מגיעים אליהם, אלא גם מבצעים את העבודה כמו שצריך, בבטיחות מלאה ובאחריות.</p>
+                </div>
+            </section>
+            
+            <section class="service-page-section" class="u-bg-soft">
+                <div class="container service-content">
+                    <h2>מתכננים עבודת גובה? בואו נעשה את זה נכון</h2>
+                    <p>בין אם מדובר בניקיון, תחזוקה או טיפול מונע – פנו אלינו לייעוץ ראשוני, ואנו נבחן את הצורך, נבדוק את תנאי הגישה, ונתאים לכם את הדרך הבטוחה והיעילה ביותר לבצע את המשימה.</p>
+                    <div class="cta-buttons">
+                        <a class="btn btn-ghost" href="/index.html#services-section">לכל השירותים</a>
+                        <a class="btn btn-primary" href="/index.html#contact-section">ליצירת קשר</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="service-page-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>מעוניינים בשירות עבודות בגובה?</h2>
+                    </div>
+                    <div class="contact-form-wrapper">
+                        <p class="u-text-center u-mb-2rem">השאירו פרטים ונחזור אליכם עם הצעת מחיר.</p>
+                        <form id="service-page-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="full-name">שם מלא *</label>
+                                <input type="text" id="full-name" name="full_name" required aria-required="true">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone-number">מספר טלפון *</label>
+                                <input type="tel" id="phone-number" name="phone_number" required aria-required="true">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="address">כתובת *</label>
+                                <input type="text" id="address" name="address" required aria-required="true">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="notes">הערות</label>
+                                <textarea id="notes" name="notes" placeholder="כל פרט שיעזור לנו לדייק את ההצעה"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">שלח פרטים</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-col about-company">
+                <a href="/index.html" class="logo-footer" aria-label="לוגו A.A CLEAN - חזרה לדף הבית">
+                    <img src="/assets/img/brand/aa-clean-logo.svg" alt="לוגו A.A CLEAN">
+                </a>
+                <p>A.A CLEAN - ניקוי חלונות, זכוכיות, עבודות בגובה וניקיון לאחר שיפוץ.</p>
+                <div class="footer-social-icons">
+                    <a href="https://www.facebook.com/aaclean.israel" target="_blank" rel="noopener" class="facebook" aria-label="עמוד הפייסבוק של A.A CLEAN"></a>
+                    <a href="https://www.instagram.com/a.a_clean10/" target="_blank" rel="noopener" class="instagram" aria-label="עמוד האינסטגרם של A.A CLEAN"></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>ניווט מהיר</h4>
+                <ul>
+                    <li><a href="/index.html">בית</a></li>
+                    <li><a href="/index.html">קצת עלינו</a></li>
+                    <li><a href="/index.html">השירותים שלנו</a></li>
+                    <li><a href="/index.html">גלריית עבודה</a></li>
+                    <li><a href="/index.html#faq-section">שאלות ותשובות</a></li>
+                    <li><a href="/index.html">צור קשר</a></li>
+                    <li><a href="/articles.html">מאמרים</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-contact">
+                <h4>צרו קשר</h4>
+                <p><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.02.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+972526886234">אביעד: 052-6886234</a></p>
+                <p><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.02.74-.25 1.02l-2.2 2.2z"/></svg><a href="tel:+972524033393">אדיר: 052-4033393</a></p>
+                <p><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:aacleana@gmail.com">aacleana@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; כל הזכויות שמורות A.A CLEAN.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Phone FAB -->
+    <button class="fab-call" aria-label="בחרו איש קשר לחיוג">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.02.74-.25 1.02l-2.2 2.2z"/></svg>
+    </button>
+
+    <!-- Phone chooser (dialog) -->
+    <div class="call-chooser" id="call-chooser" hidden>
+      <div class="call-chooser-card" role="dialog" aria-modal="true" aria-labelledby="call-chooser-title">
+        <h3 id="call-chooser-title">בחרו למי לחייג</h3>
+        <a class="call-option" data-name="אדיר"  href="tel:+972524033393"  aria-label="התקשר לאדיר">
+          <span>אדיר</span><small dir="ltr" class="call-number">052-4033393</small>
+        </a>
+        <a class="call-option" data-name="אביעד" href="tel:+972526886234" aria-label="התקשר לאביעד">
+          <span>אביעד</span><small dir="ltr" class="call-number">052-6886234</small>
+        </a>
+        <button class="call-close" aria-label="סגירה">×</button>
+      </div>
+    </div>
+
+    <script defer src="/assets/js/accessibility.js"></script>
+    <script defer src="/assets/js/call-fab.js"></script>
+    <script defer src="/assets/js/wa-teaser.js"></script>
+</body>
+</html>

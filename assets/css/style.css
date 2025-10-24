@@ -1,0 +1,3311 @@
+/**
+ * A.A. CLEAN - Main Stylesheet
+ * Version: 1.0.0
+ * Description: Unified base styles including RTL, typography, layout, and components.
+ */
+
+/* ==========================================================================
+   1. Root Variables & Global Styles
+   ========================================================================== */
+:root {
+    --brand-blue: #0077C0;       /* Skype-ish dark, AA with white text */
+    --primary-blue: var(--brand-blue); /* Legacy alias */
+    --secondary-green: #25D366; /* WhatsApp Green */
+    --text-dark: #333;
+    --text-light: #fefefe;
+    --bg-light: #ffffff;
+    --bg-soft: #f6f8fb;
+    --bg-dark: #1a1a1a;
+    --border-radius: 12px;
+    --transition-speed: 0.15s ease-in-out;
+    --header-height: 85px;
+    --a11y-scale: 1;
+    --fab-size: 56px;
+    --a11y-size: 44px;
+    --fab-edge-desktop: 16px;
+    --fab-edge-mobile: 12px;
+    --fab-gap-desktop: 16px;
+    --fab-gap-mobile: 12px;
+}
+
+html {
+    font-size: calc(100% * var(--a11y-scale));
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    direction: rtl;
+    text-align: start;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--text-dark);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+section {
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.section-header h1::after,
+.section-header h2::after {
+    content: '';
+    display: block;
+    inline-size: 80px;
+    block-size: 4px;
+    background-color: var(--brand-blue);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Social follow section */
+.social-follow{ text-align:center; margin-block:40px }
+.social-follow .section-header{ margin-bottom:16px }
+.social-follow .section-header h2{ font-size:1.6rem; margin:0 }
+.social-follow .section-header h2::after{ content:""; display:block; inline-size:80px; block-size:4px; background:var(--brand-blue); margin:10px auto 0; border-radius:2px }
+.social-follow .social-buttons{ display:flex; justify-content:center; align-items:center; gap:18px; flex-wrap:wrap }
+.social-follow .social-btn{ display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:999px; border:1px solid var(--brand-blue); color:var(--brand-blue); background:transparent; }
+.social-follow .social-btn:hover{ background:var(--brand-blue); color:#fff }
+
+/* ==========================================================================
+   2. Buttons
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background-color: var(--brand-blue);
+    color: #fff;
+    border-color: var(--brand-blue);
+}
+
+.btn-primary:hover {
+    filter: brightness(0.95);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn-ghost:hover {
+    background-color: var(--brand-blue);
+    color: var(--bg-light);
+}
+
+.btn-white-neon {
+    background-color: var(--bg-light);
+    color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn-white-neon:hover {
+    background-color: var(--brand-blue);
+    color: #fff;
+    border-color: var(--brand-blue);
+}
+
+.btn-hero-contact {
+    background-color: var(--brand-blue);
+    color: #fff;
+    border: 2px solid var(--brand-blue);
+    padding: 14px 28px;
+    font-size: 1.1rem;
+}
+
+.btn-hero-contact:hover {
+    background-color: #fff;
+    color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.btn-hero-contact svg {
+    fill: var(--bg-light);
+    transition: fill var(--transition-speed);
+    margin-right: 8px;
+    width: 22px;
+    height: 22px;
+}
+
+.btn-hero-contact:hover svg {
+    fill: var(--primary-blue);
+}
+
+/* ==========================================================================
+   3. Header & Navigation
+   ========================================================================== */
+.header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+    z-index: 1000;
+    transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.header .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header .logo {
+    display: block;
+    height: 56px; /* Fixed height prevents CLS */
+    line-height: 0; /* Remove extra line height */
+}
+
+.header .logo img, .logo-footer img {
+    block-size: 56px;
+    inline-size: auto;
+    display: block;
+    aspect-ratio: auto; /* Override any 1:1 constraint */
+    object-fit: contain;
+    max-width: 200px; /* Reasonable max width */
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.desktop-nav-list {
+    display: flex;
+    gap: 19px;
+}
+
+.desktop-nav-list a {
+    color: var(--text-dark);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: color var(--transition-speed);
+    font-size: 14px;
+    padding: 6px;
+    white-space: nowrap;
+}
+
+.desktop-nav-list a:hover,
+.desktop-nav-list a.active {
+    color: var(--primary-blue);
+}
+
+.desktop-nav-list a svg {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    fill: currentColor;
+}
+
+.phone-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.phone-buttons .btn {
+    font-size: 1rem;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.phone-buttons .btn svg {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+}
+
+.phone-buttons .btn-avihai {
+    background-color: var(--brand-blue);
+    color: #fff;
+}
+.phone-buttons .btn-avihai svg { fill: #fff; }
+
+.phone-buttons .btn-adir {
+    background-color: var(--secondary-green);
+    color: var(--bg-light);
+}
+.phone-buttons .btn-adir svg { fill: var(--bg-light); }
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 35px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 1101;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-dark);
+    border-radius: 2px;
+    transition: all var(--transition-speed);
+}
+
+.hamburger.is-open span:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+.hamburger.is-open span:nth-child(2) { opacity: 0; }
+.hamburger.is-open span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+
+/* Mobile Nav */
+.mobile-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(90vw, 360px);
+    height: 100vh;
+    background: #fff;
+    z-index: 1100;
+    transform: translateX(100%);
+    transition: transform .25s ease-in-out;
+    padding-top: var(--header-height);
+}
+
+.mobile-nav.is-open {
+    transform: translateX(0);
+}
+
+.mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 1090;
+    display: none;
+}
+
+.mobile-backdrop.is-open {
+    display: block;
+}
+
+.mobile-nav ul {
+    padding: 8px 16px;
+}
+
+.mobile-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px;
+    font-size: 1.2rem;
+}
+
+.mobile-nav a:hover {
+    color: var(--primary-blue);
+}
+
+.mobile-nav a svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.mobile-nav-logo {
+    display: flex;
+    justify-content: center;
+    padding: 20px 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.mobile-nav-logo img {
+    max-width: 150px;
+}
+
+/* ==========================================================================
+   4. Page Sections
+   ========================================================================== */
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-light);
+    background-size: cover;
+    background-position: center;
+    padding-top: 100px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 4.2rem;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.65rem;
+    margin-bottom: 40px;
+}
+.hero-content p.phone-info {
+    font-size: 1.35rem;
+    margin-top: -20px;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+/* About Section */
+.about-section .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-content, .about-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-content h3 {
+    font-size: 2.2rem;
+    margin-bottom: 22px;
+}
+
+.about-content p {
+    margin-bottom: 18px;
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+.about-content .btn {
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+}
+
+.about-image img {
+    border: 8px solid var(--primary-blue);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 20px var(--shadow-medium);
+    transition: transform 0.5s ease;
+}
+.about-image img:hover {
+    transform: translateY(-8px);
+}
+
+/* Why Choose Us Section */
+.why-choose-us {
+    background-color: #f8f8f8;
+    text-align: center;
+}
+
+.why-choose-us p.highlight {
+    font-size: 1.45rem;
+    max-width: 850px;
+    margin: 0 auto 45px;
+    line-height: 1.9;
+    font-weight: 500;
+}
+
+.why-choose-us .section-header h2 {
+    margin-bottom: 25px;
+}
+.why-choose-us .btn {
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+}
+
+/* Services Section */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+.service-card {
+    background-color: var(--bg-light);
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px var(--shadow-light);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 12px 28px var(--shadow-medium);
+}
+
+.service-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--brand-blue);
+}
+
+/* Image/frame accent (shared) */
+.service-hero-image {
+    background: var(--brand-blue);
+}
+
+.service-card-content {
+    padding: 25px;
+}
+
+.service-card-content h3 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.service-card-content .service-desc {
+    margin: 10px 0 8px;
+    line-height: 1.7;
+    color: #666;
+    min-height: 70px;
+}
+
+.service-features {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+}
+.service-features li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4b5563;
+}
+.service-features svg {
+    width: 16px;
+    height: 16px;
+    color: var(--primary-blue);
+    flex-shrink: 0;
+}
+
+.service-card-content .btn {
+    font-size: 1rem;
+    padding: 10px 22px;
+    border-radius: 10px;
+}
+
+/* Before & After Section */
+.before-after-pairs {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.before-after-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.before-after-text {
+    flex-basis: 100%;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.before-after-text h3 {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.before-after-text p {
+    color: #666;
+    font-size: 1.2rem;
+}
+
+.image-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 320px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 5px 15px var(--shadow-light);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.image-label {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background-color: var(--primary-blue);
+    color: var(--bg-light);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    z-index: 10;
+}
+
+/* Gallery & Lightbox */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.gallery-item {
+    padding-bottom: 75%; /* 4:3 aspect ratio */
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    box-shadow: 0 3px 10px var(--shadow-light);
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+.gallery-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 95%;
+    max-height: 95%;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    left: 20px; /* Adjusted for RTL */
+    background: none;
+    border: none;
+    color: var(--bg-light);
+    font-size: 3rem;
+    cursor: pointer;
+    z-index: 2001;
+}
+
+/* FAQ Accordion */
+.faq-accordion {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.accordion-item {
+    background-color: var(--bg-light);
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background-color: #f5f5f5;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.2rem;
+    width: 100%;
+    border: none;
+    text-align: start;
+}
+
+.accordion-header button {
+    all: unset;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+.accordion-icon {
+    width: 24px;
+    height: 24px;
+    transition: transform var(--transition-speed);
+    margin-right: 18px;
+    flex-shrink: 0;
+}
+.accordion-icon svg {
+    fill: currentColor;
+}
+
+.accordion-header[aria-expanded="true"] .accordion-icon {
+    transform: rotate(-180deg);
+}
+
+.accordion-content {
+    padding: 0 30px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.accordion-content.open {
+    max-height: 250px;
+    padding-bottom: 20px;
+}
+
+/* ==========================================================================
+   5. Forms & Contact
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+    margin-bottom: 45px;
+}
+
+.contact-card {
+    background-color: var(--bg-light);
+    border-radius: var(--border-radius);
+    box-shadow: 0 6px 18px var(--shadow-light);
+    padding: 35px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px var(--shadow-medium);
+}
+
+.contact-card .icon-lg {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--bg-light);
+}
+
+.contact-card .icon-lg svg {
+    width: 45px;
+    height: 45px;
+    fill: currentColor;
+}
+
+.contact-card.phone .icon-lg { background-color: var(--primary-blue); }
+.contact-card.whatsapp .icon-lg { background-color: var(--secondary-green); }
+
+.contact-card h3 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.contact-card .btn {
+    font-size: 1.05rem;
+    padding: 12px 25px;
+    border-radius: 10px;
+}
+.contact-card.phone .btn {
+    background-color: var(--primary-blue);
+    color: var(--bg-light);
+    border-color: var(--primary-blue);
+}
+.contact-card.whatsapp .btn {
+    background-color: var(--secondary-green);
+    color: var(--bg-light);
+    border-color: var(--secondary-green);
+}
+
+.contact-form-wrapper {
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: var(--bg-light);
+    border-radius: var(--border-radius);
+    box-shadow: 0 6px 18px var(--shadow-light);
+    padding: 45px;
+}
+
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--primary-blue);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(0, 216, 255, 0.3);
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.form-group.checkbox-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 0;
+    font-size: 1.05rem;
+}
+.form-group.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-left: 10px;
+}
+
+.contact-form button[type="submit"] {
+    padding: 15px 30px;
+    font-size: 1.15rem;
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   6. Shared Base Styles - Page Components
+   ========================================================================== */
+
+/* === page-base v1 — start === */
+/* טיפוגרפיה/בסיס */
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background: var(--bg-light);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-speed);
+}
+
+/* כותרת עליונה קבועה + Spacer */
+.header-spacer {
+    block-size: var(--header-height);
+}
+
+/* קונטיינר ומקטעים כלליים */
+section {
+    padding: 60px 20px;
+}
+
+.section-header h1, .section-header h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-block-end: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-header h1::after, .section-header h2::after {
+    content: "";
+    display: block;
+    inline-size: 80px;
+    block-size: 4px;
+    background: var(--brand-blue);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* מסגרת Hero משותפת לעמודי תוכן */
+.service-hero-image, .article-hero-image {
+    background: var(--brand-blue);
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,216,255,.25);
+    margin: 0 auto 30px;
+    max-inline-size: 950px;
+}
+
+.service-hero-image img, .article-hero-image img {
+    border-radius: 12px;
+}
+
+/* תוכן פנימי ממורכז */
+.service-content, .article-content {
+    max-inline-size: 900px;
+    margin: 0 auto;
+}
+
+.service-content p, .article-content p {
+    margin-block-end: 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+.service-content h2, .service-content h3, .article-content h2 {
+    font-size: 1.8rem;
+    margin-block-start: 2.5rem;
+    margin-block-end: 1rem;
+}
+
+/* רשימות תכונות ואייקונים */
+.features-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.features-list .check-icon {
+    inline-size: 26px;
+    block-size: 26px;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+/* === /page-base v1 === */
+
+/* ==========================================================================
+   7. About & Service Pages Base Styles
+   ========================================================================== */
+
+/* === page-about+services v1 — start === */
+/* גריד ותמונת About */
+.about-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+@media(max-width:900px){
+    .about-grid{
+        grid-template-columns: 1fr;
+    }
+}
+.about-image-frame{
+    background: var(--brand-blue);
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    max-inline-size: 950px;
+    margin-inline: auto;
+}
+.about-image-wrapper img{
+    display: block;
+    border-radius: 12px;
+    inline-size: 100%;
+    block-size: auto;
+}
+.about-text .badge{
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(0,0,0,.06);
+    margin-block-end: 10px;
+    font-weight: 600;
+}
+.highlight-brackets{
+    text-align: center;
+    font-weight: 800;
+    margin: 16px auto;
+}
+
+/* פריסת תוכן ממורכזת כללית */
+.service-page-section,
+.about-intro,
+.extended-content,
+.why-us,
+.cta-section{
+    padding: 60px 20px;
+}
+.service-content,
+.article-content,
+.about-text{
+    max-inline-size: 900px;
+    margin: 0 auto;
+}
+
+/* גרידים של "למה אנחנו/תכונות" */
+.features-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.feature-card{
+    background: var(--bg-light);
+    border: 1px solid #e6eef3;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow-light, rgba(0,0,0,.06));
+    text-align: center;
+}
+.feature-card .icon svg{
+    inline-size: 44px;
+    block-size: 44px;
+}
+
+/* רשימות סימונים (וי) */
+.features-list{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+.features-list li{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid #e6eef3;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: var(--shadow-light, rgba(0,0,0,.06));
+}
+.check-icon{
+    inline-size: 26px;
+    block-size: 26px;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+/* כפתורי CTA ממורכזים */
+.cta-section .container,
+.cta-buttons{
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.cta-section .btn{
+    margin-inline: 0;
+}
+
+/* Utilities קצרות */
+.u-text-center{ text-align: center; }
+.u-mb-2rem{ margin-block-end: 2rem; }
+.u-mt-4rem{ margin-block-start: 4rem; }
+.logo img, .logo-footer img{ block-size:56px; inline-size:auto; }
+
+/* Osmosis: ensure green checkmarks regardless of inherited color */
+.features-list .check-icon { fill: none; }
+.features-list .check-icon circle,
+.features-list .check-icon path { stroke: #25D366; }
+/* === /page-about+services v1 === */
+
+/* ==========================================================================
+   7. Footer
+   ========================================================================== */
+.footer {
+    background-color: #fff;
+    color: #111;
+    padding: 55px 25px 25px;
+    border-top: 1px solid #eee;
+    text-align: start;
+}
+
+.footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 45px;
+    margin-bottom: 45px;
+}
+
+.footer-col.about-company {
+    grid-column: span 2;
+}
+
+.footer-col .logo-footer img {
+    max-width: 160px;
+    height: auto;
+    margin-bottom: 18px;
+    display: block;
+    object-fit: contain;
+}
+.footer-col.about-company p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 22px;
+}
+
+.footer-col h4 {
+    font-size: 1.4rem;
+    margin-bottom: 22px;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 1.0rem;
+    transition: color var(--transition-speed);
+}
+.footer-col ul li a:hover,
+.footer-col ul li a:focus-visible {
+    color: var(--primary-blue);
+    text-decoration: underline;
+}
+.footer-col ul li a svg {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    fill: currentColor;
+}
+
+.footer-contact p {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+}
+.footer-contact p svg {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    fill: var(--primary-blue);
+}
+.footer-contact p a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+.footer-contact p a:hover,
+.footer-contact p a:focus-visible {
+    color: var(--primary-blue);
+    text-decoration: underline;
+}
+
+/* OLD SOCIAL BUTTON RULES REMOVED - Lines 995-1016 */
+/* Replaced with canonical implementation at end of file */
+
+
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+    font-size: 0.95rem;
+    color: inherit;
+}
+
+/* ==========================================================================
+   7. Floating Action Buttons (FAB) - Canonical Implementation
+   ========================================================================== */
+
+/* Phone/WhatsApp FABs — always RIGHT side (WhatsApp above Phone) */
+.fab-call, .fab-whatsapp, #fab-whatsapp {
+    position: fixed;
+    inset-inline-end: var(--fab-edge-desktop);
+    inset-inline-start: auto;
+    inset-block-end: var(--fab-edge-desktop);
+    z-index: 1100;
+    width: var(--fab-size);
+    height: var(--fab-size);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    transition: transform var(--transition-speed);
+}
+
+/* RTL override — keep RIGHT side in RTL */
+html[dir="rtl"] .fab-call,
+html[dir="rtl"] .fab-whatsapp,
+html[dir="rtl"] #fab-whatsapp {
+    inset-inline-start: var(--fab-edge-desktop);
+    inset-inline-end: auto;
+}
+
+/* WhatsApp above Phone */
+.fab-whatsapp, #fab-whatsapp {
+    inset-block-end: calc(var(--fab-edge-desktop) + var(--fab-size) + var(--fab-gap-desktop));
+}
+
+.fab-call {
+    background: var(--brand-blue);
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+}
+
+.fab-whatsapp, #fab-whatsapp {
+    background: var(--secondary-green);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0;
+}
+
+.fab-call:hover,
+.fab-whatsapp:hover,
+#fab-whatsapp:hover {
+    transform: translateY(-1px);
+}
+
+.fab-call:focus-visible,
+.fab-whatsapp:focus-visible,
+#fab-whatsapp:focus-visible {
+    outline: 3px solid rgba(0,0,0,0.5);
+    outline-offset: 3px;
+}
+
+.fab-call svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+.fab-whatsapp::before,
+#fab-whatsapp::before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    -webkit-mask: url('/assets/img/brand/whatsapp-logo-white.svg') no-repeat center / contain;
+    mask: url('/assets/img/brand/whatsapp-logo-white.svg') no-repeat center / contain;
+}
+
+.fab-whatsapp svg,
+#fab-whatsapp svg {
+    display: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .fab-call, .fab-whatsapp, #fab-whatsapp {
+        inset-inline-end: var(--fab-edge-mobile);
+        inset-block-end: var(--fab-edge-mobile);
+    }
+
+    /* RTL mobile override */
+    html[dir="rtl"] .fab-call,
+    html[dir="rtl"] .fab-whatsapp,
+    html[dir="rtl"] #fab-whatsapp {
+        inset-inline-start: var(--fab-edge-mobile);
+        inset-inline-end: auto;
+    }
+
+    .fab-whatsapp, #fab-whatsapp {
+        inset-block-end: calc(var(--fab-edge-mobile) + var(--fab-size) + var(--fab-gap-mobile));
+    }
+}
+
+
+.call-chooser-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.28); z-index:1201; display:none }
+.call-chooser-backdrop.is-open{ display:block }
+
+/* Ensure close button is visible */
+.call-chooser .call-close,
+.call-chooser .call-chooser-close,
+.call-chooser [aria-label*="סגירה" i],
+.call-chooser [aria-label*="סגור" i],
+.call-chooser [aria-label*="Close" i] {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.call-chooser-card {
+    position: relative;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.call-chooser h3 {
+    margin: 0 0 16px 0;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.call-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(0, 216, 255, 0.1);
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 8px;
+    transition: background-color var(--transition-speed);
+}
+
+.call-option:hover,
+.call-option:focus-visible {
+    background: rgba(0, 216, 255, 0.2);
+    outline: none;
+}
+
+.call-option:last-child {
+    margin-bottom: 0;
+}
+
+.call-number {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Close button */
+.call-close,
+.call-chooser-close,
+.call-chooser .call-close,
+.call-chooser .call-chooser-close,
+[aria-label="סגירה" i],
+[aria-label="סגור" i],
+[aria-label="Close" i] {
+    position: absolute;
+    inset-inline-end: 8px;
+    inset-block-start: 8px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--primary-blue);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary-blue);
+    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+  transition: all var(--transition-speed);
+}
+
+.call-close:hover,
+.call-close:focus-visible,
+.call-chooser-close:hover,
+.call-chooser-close:focus-visible {
+    background: var(--primary-blue);
+    color: #fff;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+
+
+/* Accessibility FAB — always LEFT side (~44px) */
+.accessibility-fab {
+    position: fixed;
+    inline-size: var(--a11y-size);
+    block-size: var(--a11y-size);
+    border-radius: 50%;
+    background: var(--brand-blue, #00D8FF);
+    color: #fff;
+    cursor: pointer;
+    border: 0;
+    inset-inline-start: var(--fab-edge-desktop);
+    inset-inline-end: auto;
+    inset-block-end: var(--fab-edge-desktop);
+    z-index: 1203;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    line-height: 1;
+    text-decoration: none;
+    transition: opacity var(--transition-speed);
+}
+
+/* RTL override — keep LEFT side in RTL */
+html[dir="rtl"] .accessibility-fab {
+    inset-inline-end: var(--fab-edge-desktop);
+    inset-inline-start: auto;
+}
+
+.accessibility-fab:hover {
+    opacity: 0.92;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.accessibility-fab:focus-visible {
+    outline: 3px solid rgba(0,0,0,0.5);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .accessibility-fab {
+        inset-inline-start: var(--fab-edge-mobile);
+        inset-block-end: var(--fab-edge-mobile);
+    }
+
+    /* RTL mobile override */
+    html[dir="rtl"] .accessibility-fab {
+        inset-inline-end: var(--fab-edge-mobile);
+        inset-inline-start: auto;
+    }
+}
+
+/* Accessibility Panel - adjacent to LEFT FAB (dir-aware) */
+#a11y-panel{
+  position:fixed; z-index:1202; display:none;
+  inline-size:320px; max-height:70vh; overflow-y:auto;
+  background:var(--bg-light); border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,.2);
+  inset-block-end:calc(var(--fab-edge-desktop) + 8px);
+  inset-inline-start:calc(var(--fab-edge-desktop) + var(--a11y-size) + 8px);
+}
+#a11y-panel.is-open, #a11y-panel:not([hidden]){ display:block }
+@media(max-width:600px){
+  #a11y-panel{
+    inset-block-end:calc(var(--fab-edge-mobile) + 8px);
+    inset-inline-start:calc(var(--fab-edge-mobile) + var(--a11y-size) + 8px);
+  }
+}
+
+/* Extended statement link as minimal button */
+#a11y-panel .btn-minimal {
+    display: inline-block;
+    padding: 8px 10px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+    line-height: 1.2;
+}
+
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .fab-whatsapp,
+    #fab-whatsapp,
+    .fab-call,
+    .call-close,
+    .call-chooser-close {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   8. Animations & Responsiveness
+   ========================================================================== */
+
+.animated-element {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animated-element.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-element {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .desktop-nav-list { display: none; }
+    .hamburger { display: flex; }
+}
+
+@media (max-width: 768px) {
+    .header .logo img.ratio-1-1 { height: 45px; }
+    .hero-content h1 { font-size: 3.4rem; }
+    .hero-content p { font-size: 1.4rem; }
+    .hero-ctas { flex-direction: column; }
+    .footer .container { grid-template-columns: 1fr; text-align: center; }
+    .footer-col .logo-footer img, .footer-col ul li a, .footer-contact p {
+        margin-inline: auto;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header .logo img.ratio-1-1 { height: 40px; }
+    .phone-buttons .btn { padding: 10px; width: 48px; height: 48px; }
+    .phone-buttons .btn span { display: none; }
+    .phone-buttons .btn svg { margin: 0; width: 24px; height: 24px; }
+    .hero-content h1 { font-size: 2.8rem; }
+    .hero-content p { font-size: 1.2rem; }
+}
+
+/* יחס צדדים נפוצים */
+.ratio-16-9 { aspect-ratio: 16 / 9; width: 100%; height: auto; }
+.ratio-4-3  { aspect-ratio: 4 / 3;  width: 100%; height: auto; }
+.ratio-1-1  { aspect-ratio: 1 / 1;  width: 100%; height: auto; }
+
+/* Logo sizing fixes - Ensure logo displays properly in all states */
+.header .logo img {
+  aspect-ratio: auto !important; /* Force override any 1:1 constraint */
+  width: auto !important;
+  height: 56px !important; /* Maintain specific height for header */
+  object-fit: contain !important;
+  display: block !important; /* Ensure visibility */
+  opacity: 1 !important; /* Ensure opacity */
+  visibility: visible !important; /* Ensure visibility */
+}
+
+.mobile-nav-logo img {
+  aspect-ratio: auto !important;
+  height: auto !important; /* Mobile logo can be auto height */
+  max-width: 150px !important;
+  object-fit: contain !important;
+}
+
+/* Ensure logo remains visible in sticky/fixed header states */
+.header.fixed .logo,
+.header.sticky .logo,
+.header.is-sticky .logo,
+header.sticky .logo,
+header.is-sticky .logo {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.header.fixed .logo img,
+.header.sticky .logo img,
+.header.is-sticky .logo img,
+header.sticky .logo img,
+header.is-sticky .logo img {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  height: 56px !important;
+}
+
+/* כלל בטיחות לתמונות בכרטיסים/גלריות */
+.card-img, .gallery img { display: block; width: 100%; height: auto; }
+
+
+
+.btn-wrapper { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  margin-top: 1rem;
+  visibility: visible; 
+  opacity: 1;
+}
+.btn-wrapper .btn { 
+  display: inline-flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+@media (max-width: 768px) {
+  .btn-wrapper { justify-content: center; }
+}
+
+/* --- טופס: הורדת רווח מיותר מעל השדה הראשון --- */
+#contact form .form-group:first-child,
+.contact-section form .form-group:first-child,
+form.contact-form .form-group:first-child { margin-top: 0; }
+
+/* === Additional Info (Original) === */
+.additional-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 45px;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .additional-info-grid { grid-template-columns: 1fr; }
+}
+.service-areas {
+  background-color: var(--bg-light);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 18px var(--shadow-light);
+  padding: 35px;
+}
+.service-areas h3 {
+  font-size: 2rem;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.service-areas h3 svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--primary-blue);
+  margin-right: 12px;
+}
+.service-areas p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 25px;
+  text-align: center;
+}
+.google-map {
+  width: 100%;
+  height: 420px;
+  border: 0;
+  border-radius: var(--border-radius);
+  box-shadow: 0 5px 15px var(--shadow-medium);
+}
+.hours-card {
+  background-color: var(--bg-light);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 18px var(--shadow-light);
+  padding: 35px;
+  text-align: center;
+}
+.hours-card h3 {
+  font-size: 2rem;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+}
+.hours-card p {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+.hours-card p strong { color: var(--text-dark); }
+
+/* === Contact Cards (Original) === */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 35px;
+  margin-bottom: 45px;
+}
+.contact-card {
+  background-color: var(--bg-light);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 18px var(--shadow-light);
+  padding: 35px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px var(--shadow-medium);
+}
+.contact-card .icon-lg {
+  width: 75px; height: 75px; margin: 0 auto 25px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; color: var(--bg-light);
+}
+.contact-card .icon-lg svg {
+  width: 45px; height: 45px; fill: currentColor;
+}
+.contact-card.phone .icon-lg { background-color: var(--primary-blue); }
+.contact-card.whatsapp .icon-lg { background-color: var(--secondary-green); }
+.contact-card h3 {
+  font-size: 2rem; color: var(--text-dark); margin-bottom: 12px;
+}
+.contact-card p {
+  font-size: 1.1rem; color: #666; margin-bottom: 25px;
+}
+.contact-card .btn {
+  font-size: 1.05rem; padding: 12px 25px; border-radius: 10px;
+}
+.contact-card.phone .btn {
+  background-color: var(--primary-blue);
+  color: var(--bg-light);
+  border-color: var(--primary-blue);
+}
+.contact-card.whatsapp .btn {
+  background-color: var(--secondary-green);
+  color: var(--bg-light);
+  border-color: var(--secondary-green);
+}
+
+/* CTA buttons baseline inside wrappers */
+.btn-wrapper .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .8rem 1.2rem;
+  border-radius: 10px;
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* Always show a visible box for .btn-white-neon CTAs */
+.btn-wrapper .btn-white-neon {
+  border: 2px solid currentColor;     /* מסגרת תמידית */
+  background-color: transparent;      /* תיבה נראית גם בלי hover (בזכות המסגרת) */
+  box-shadow: 0 0 8px rgba(0,0,0,0.06); /* הילה עדינה שלא תפגע בניגודיות */
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+/* Hover: שינוי רקע עדין שלא פוגע בקריאות; משתמש ב-color-mix אם נתמך */
+@supports (background: color-mix(in srgb, white, black)) {
+  .btn-wrapper .btn-white-neon:hover,
+  .btn-wrapper .btn-white-neon:focus-visible {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: 0 0 14px currentColor, inset 0 0 8px currentColor;
+    transform: translateY(-1px);
+    outline: none;
+  }
+}
+
+/* Fallback אם color-mix לא נתמך: רק הילה ו"נגיעה" ברקע */
+@supports not (background: color-mix(in srgb, white, black)) {
+  .btn-wrapper .btn-white-neon:hover,
+  .btn-wrapper .btn-white-neon:focus-visible {
+    background: rgba(0,0,0,0.06); /* כהיה קלה שמתאימה גם על רקע בהיר */
+    box-shadow: 0 0 14px currentColor, inset 0 0 8px currentColor;
+    transform: translateY(-1px);
+    outline: none;
+  }
+}
+
+/* נגישות: פוקוס נראה היטב בלי להרוס את העיצוב */
+.btn-wrapper .btn-white-neon:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* CTA buttons: blue glow + white text on hover */
+.btn-wrapper .btn-white-neon {
+  /* שומר צבע בסיס כחול לקופסה */
+  --btn-cta-color: var(--primary-blue);
+  border-color: var(--btn-cta-color);
+  color: var(--btn-cta-color);
+  background-color: transparent;
+  /* הילה עדינה בסיסית בכחול (fallback אם color-mix לא נתמך) */
+  box-shadow: 0 0 8px rgba(0, 102, 255, 0.15);
+}
+
+/* הילה בכחול וטקסט לבן ב-hover/focus */
+.btn-wrapper .btn-white-neon:hover,
+.btn-wrapper .btn-white-neon:focus-visible {
+  background: var(--btn-cta-color);
+  color: var(--bg-light);
+  box-shadow: 0 0 14px var(--btn-cta-color), inset 0 0 8px var(--btn-cta-color);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* שיפור עדין אם color-mix נתמך – לא חובה */
+@supports (background: color-mix(in srgb, white, black)) {
+  .btn-wrapper .btn-white-neon {
+    box-shadow: 0 0 8px color-mix(in srgb, var(--btn-cta-color) 18%, transparent);
+  }
+  .btn-wrapper .btn-white-neon:hover,
+  .btn-wrapper .btn-white-neon:focus-visible {
+    box-shadow: 0 0 14px color-mix(in srgb, var(--btn-cta-color) 80%, transparent),
+                inset 0 0 8px var(--btn-cta-color);
+  }
+}
+
+/* --- FAQ: force open visibility on homepage --- */
+#faq-section .faq-answer,
+.faq-section .faq-answer,
+[data-faq] .faq-answer {
+  display: none;
+}
+
+/* כשיש מצב פתוח (class) – להציג תמיד */
+#faq-section .faq-item.open .faq-answer,
+#faq-section .faq-item.active .faq-answer,
+.faq-section .faq-item.open .faq-answer,
+.faq-section .faq-item.active .faq-answer,
+[data-faq] .faq-item.open .faq-answer,
+[data-faq] .faq-item.active .faq-answer {
+  display: block !important;
+  max-height: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* ==== FAQ – Cards + chevron + spacing ==== */
+.faq-list { display: grid; gap: 16px; margin-top: 12px; }
+
+.faq-item {
+  background: var(--bg-light);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 18px var(--shadow-light);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.faq-question {
+  margin: 0;
+  padding: 16px 18px;
+  cursor: pointer;
+  position: relative;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.faq-question::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 18px; /* RTL-aware */
+  top: 50%;
+  width: 10px; height: 10px;
+  border-inline-start: 2px solid var(--primary-blue);
+  border-bottom: 2px solid var(--primary-blue);
+  transform: translateY(-50%) rotate(45deg); /* חץ סגור */
+  transition: transform .2s ease;
+}
+
+.faq-item.open .faq-question::after,
+.faq-item.active .faq-question::after {
+  transform: translateY(-50%) rotate(-135deg); /* חץ פתוח */
+}
+
+.faq-answer {
+  padding: 0 18px 16px 18px;
+  color: var(--text-dark);
+  font-size: 1rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+/* מצב Hover/Focus על השאלה */
+.faq-question:hover,
+.faq-question:focus-visible {
+  background: rgba(0,0,0,0.02);
+  outline: none;
+}
+
+/* מרווח עדין בין הכותרת לקו הניאון של section-header */
+#faq-section .section-header { margin-bottom: 20px; }
+
+/* התאמה קלה לנייד */
+@media (max-width: 768px) {
+  .faq-question { font-size: 1.05rem; padding: 14px 16px; }
+  .faq-answer { padding: 0 16px 14px 16px; }
+}
+
+/* FAQ chevron – place on visual left for RTL and keep text clear */
+[dir="rtl"] .faq-question::after {
+  inset-inline-start: auto;  /* בטל מיקום לימין */
+  inset-inline-end: 18px;    /* מקם לשמאל הוויזואלי ב-RTL */
+}
+
+[dir="rtl"] .faq-question {
+  /* מרווח בצד החץ כדי שלא ייגע בטקסט */
+  padding-inline-end: 42px;  /* שמאל ויזואלי ב-RTL */
+  padding-inline-start: 18px;
+}
+
+
+/* גם אם אנחנו מסתמכים על aria-expanded: true על ה"טריגר" והשאלה צמודה לתשובה */
+#faq-section [aria-expanded="true"] + .faq-answer,
+#faq-section [aria-expanded="true"] ~ .faq-answer,
+.faq-section [aria-expanded="true"] + .faq-answer,
+.faq-section [aria-expanded="true"] ~ .faq-answer,
+[data-faq] [aria-expanded="true"] + .faq-answer,
+[data-faq] [aria-expanded="true"] ~ .faq-answer {
+  display: block !important;
+  max-height: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* ==== FAQ – Cards + chevron + spacing ==== */
+.faq-list { display: grid; gap: 16px; margin-top: 12px; }
+
+.faq-item {
+  background: var(--bg-light);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 18px var(--shadow-light);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.faq-question {
+  margin: 0;
+  padding: 16px 18px;
+  cursor: pointer;
+  position: relative;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.faq-question::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 18px; /* RTL-aware */
+  top: 50%;
+  width: 10px; height: 10px;
+  border-inline-start: 2px solid var(--primary-blue);
+  border-bottom: 2px solid var(--primary-blue);
+  transform: translateY(-50%) rotate(45deg); /* חץ סגור */
+  transition: transform .2s ease;
+}
+
+.faq-item.open .faq-question::after,
+.faq-item.active .faq-question::after {
+  transform: translateY(-50%) rotate(-135deg); /* חץ פתוח */
+}
+
+.faq-answer {
+  padding: 0 18px 16px 18px;
+  color: var(--text-dark);
+  font-size: 1rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+/* מצב Hover/Focus על השאלה */
+.faq-question:hover,
+.faq-question:focus-visible {
+  background: rgba(0,0,0,0.02);
+  outline: none;
+}
+
+/* מרווח עדין בין הכותרת לקו הניאון של section-header */
+#faq-section .section-header { margin-bottom: 20px; }
+
+/* התאמה קלה לנייד */
+@media (max-width: 768px) {
+  .faq-question { font-size: 1.05rem; padding: 14px 16px; }
+  .faq-answer { padding: 0 16px 14px 16px; }
+}
+
+/* FAQ chevron – place on visual left for RTL and keep text clear */
+[dir="rtl"] .faq-question::after {
+  inset-inline-start: auto;  /* בטל מיקום לימין */
+  inset-inline-end: 18px;    /* מקם לשמאל הוויזואלי ב-RTL */
+}
+
+[dir="rtl"] .faq-question {
+  /* מרווח בצד החץ כדי שלא ייגע בטקסט */
+  padding-inline-end: 42px;  /* שמאל ויזואלי ב-RTL */
+  padding-inline-start: 18px;
+}
+
+/* --- FAQ hard visibility fix --- */
+#faq-section .faq-question,
+.faq-section .faq-question {
+  display: block !important;
+  color: var(--text-dark) !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  line-height: 1.6 !important;
+  padding: 16px 18px !important; /* שמרו על ריווח בטוח */
+}
+
+/* ודאו שהחץ לא יכסה את הטקסט */
+#faq-section .faq-question { position: relative; z-index: 1; }
+#faq-section .faq-question::after { z-index: 0; }
+.faq-section .faq-question { position: relative; z-index: 1; }
+.faq-section .faq-question::after { z-index: 0; }
+
+/* אם יש כללים שמסתירים H3 באזור ה-FAQ – עוקפים אותם: */
+#faq-section h3,
+.faq-section h3 {
+  color: var(--text-dark) !important;
+  font-size: 1.1rem !important;
+  line-height: 1.6 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* תשובות מוסתרות רק כשהן hidden (בטיחות): */
+.faq-answer[hidden] { display: none !important; }
+
+/* FAQ: אנימציית גובה + קורסור + ביטול ברירות נסתרות */
+.faq-section .faq-question { cursor: pointer; }
+.faq-section .faq-answer { overflow: hidden; max-height: 0; transition: max-height .3s ease; }
+.faq-section .faq-item.open .faq-answer { /* JS קובע max-height מדויק; זה רק פולבק */ max-height: 1000px; }
+
+/* ודא/י ששאלות תמיד נראות (למקרה של כללי הסתרה גלובליים) */
+.faq-section .faq-question { opacity: 1; visibility: visible; }
+
+/* One-pager FAQ: extra spacing below header */
+#faq-section .section-header { margin-bottom: 56px; }  /* דוחף מטה גם את השאלות וגם את הכפתור */
+
+
+
+
+
+
+
+
+/* === Call chooser: top-right close button (RTL) === */
+
+/* X וקטורי ללא תלות באייקון/פונט */
+
+/* Hover/Focus - היפוך צבעים וניגודיות טובה */
+
+
+/* Call dialog – open to the RIGHT of the left-anchored phone FAB; no inner scroll */
+
+
+
+/* ===== CSS Utilities (migrated from inline styles) ===== */
+
+/* Background utilities */
+.u-bg-soft { background: var(--bg-soft) !important; }
+
+/* Text alignment utilities */
+.u-text-center { text-align: center !important; }
+
+/* Margin utilities */
+.u-mt-4rem { margin-top: 4rem !important; }
+.u-mt-1-5rem { margin-top: 1.5rem !important; }
+.u-mb-2rem { margin-bottom: 2rem !important; }
+
+/* Border utilities */
+.u-border-0 { border: 0 !important; }
+
+/* Grid utilities */
+.u-grid-cols-1 { grid-template-columns: 1fr !important; }
+.u-gap-0-5rem { gap: 0.5rem !important; }
+
+/* Background image for hero section */
+#hero-section.hero {
+  background-image: url('../img/home/home-page-bg.jpg');
+}
+
+/* Additional utilities for migrated styles */
+.u-absolute { position: absolute !important; }
+.u-left-neg-9999 { left: -9999px !important; }
+.u-top-neg-9999 { top: -9999px !important; }
+.u-opacity-0 { opacity: 0 !important; }
+.u-mt-1-5rem { margin-top: 1.5rem !important; }
+.u-mt-2rem { margin-top: 2rem !important; }
+.u-mt-0 { margin-top: 0 !important; }
+.u-gap-0-5rem { gap: 0.5rem !important; }
+.u-bg-light-green { background: #effaf5 !important; }
+.u-border-light-green { border: 1px solid #cceee0 !important; }
+.u-padding-2rem { padding: 2rem !important; }
+
+/* ===== Accessibility FAB & Menu ===== */
+
+/* Skip Links */
+.skip-links {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  z-index: 10000;
+}
+.skip-links:focus-within {
+  top: 6px;
+}
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--primary-blue);
+  color: #fff;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  left: auto;
+  top: auto;
+}
+
+/* Accessibility FAB */
+.accessibility-fab::before {
+  content: "\267F"; /* ♿ */
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+  color: #fff;
+  font-family: "Segoe UI Symbol","Apple Color Emoji","Noto Color Emoji",system-ui,sans-serif;
+  inline-size: auto;
+  block-size: auto;
+}
+.accessibility-fab:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.22);
+}
+.accessibility-fab:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.accessibility-label {
+  display: none;
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Accessibility Menu */
+.accessibility-menu {
+  position: fixed;
+  inset-block-end: 90px;
+  inset-inline-start: 20px;
+  inline-size: 320px;
+  max-width: 90vw;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  z-index: 1100;
+  display: none;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.3s ease;
+}
+.accessibility-menu.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Menu Header */
+.accessibility-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 16px 16px 0 0;
+}
+.accessibility-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+}
+.accessibility-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  color: #6b7280;
+  transition: all 0.2s ease;
+}
+.accessibility-close:hover,
+.accessibility-close:focus {
+  background: #f3f4f6;
+  color: #374151;
+  transform: scale(1.1);
+}
+.accessibility-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Menu Content */
+.accessibility-content {
+  padding: 16px;
+  max-height: calc(70vh - 100px);
+  overflow-y: auto;
+}
+
+/* Menu Items */
+.accessibility-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: start;
+  border: 2px solid transparent;
+  margin-bottom: 8px;
+}
+.accessibility-item:hover,
+.accessibility-item:focus {
+  background: #f8fafc;
+  border-color: #e0e7ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.accessibility-item.active {
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  border-color: #8b5cf6;
+}
+.accessibility-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Item Icon */
+.accessibility-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.accessibility-item.active .accessibility-icon {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+}
+.accessibility-icon svg {
+  width: 20px;
+  height: 20px;
+  color: #6b7280;
+}
+.accessibility-item.active .accessibility-icon svg {
+  color: #fff;
+}
+
+
+
+/* === Social buttons: canonical mask (final implementation) === */
+
+
+
+/* === FINAL SOCIAL ENHANCEMENT === */
+
+/* Enhanced sizes */
+
+
+/* REMOVED: Enhanced base buttons section with orphaned braces */
+
+
+
+/* REMOVED: Orphaned braces fixed */
+/* @SOCIAL_CANONICAL_MIN */
+.site-footer .footer-social-icons a,
+.footer .footer-social-icons a,
+.footer-social-icons a,
+.social-media.follow-us .social-icons a {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: #EEE;
+  color: #000;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+.site-footer .footer-social-icons a:focus-visible,
+.footer .footer-social-icons a:focus-visible,
+.footer-social-icons a:focus-visible,
+.social-media.follow-us .social-icons a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* glyph layer */
+.site-footer .footer-social-icons a::before,
+.footer .footer-social-icons a::before,
+.footer-social-icons a::before,
+.social-media.follow-us .social-icons a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: 28px;
+  block-size: 28px;
+  transform: translate(-50%, -50%);
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 28px 28px;
+  mask-size: 28px 28px;
+}
+
+/* map by class */
+.site-footer .footer-social-icons a.facebook::before,
+.footer .footer-social-icons a.facebook::before,
+.footer-social-icons a.facebook::before,
+.social-media.follow-us .social-icons a.facebook::before {
+  -webkit-mask-image: url('../img/brand/facebook-glyph.svg');
+  mask-image: url('../img/brand/facebook-glyph.svg');
+}
+
+.site-footer .footer-social-icons a.instagram::before,
+.footer .footer-social-icons a.instagram::before,
+.footer-social-icons a.instagram::before,
+.social-media.follow-us .social-icons a.instagram::before {
+  -webkit-mask-image: url('../img/brand/instagram-glyph.svg');
+  mask-image: url('../img/brand/instagram-glyph.svg');
+}
+
+/* hover */
+.site-footer .footer-social-icons a.facebook:hover,
+.footer .footer-social-icons a.facebook:hover,
+.footer-social-icons a.facebook:hover,
+.social-media.follow-us .social-icons a.facebook:hover {
+  background: #1877F2;
+  color: #fff;
+}
+
+.site-footer .footer-social-icons a.instagram:hover,
+.footer .footer-social-icons a.instagram:hover,
+.footer-social-icons a.instagram:hover,
+.social-media.follow-us .social-icons a.instagram:hover {
+  background: linear-gradient(45deg, #F58529 0%, #DD2A7B 40%, #8134AF 70%, #515BD4 100%);
+  color: #fff;
+}
+
+/* Follow-us section spacing */
+.social-media.follow-us .social-icons {
+  margin-block-start: 16px;
+}
+/* @END_SOCIAL_CANONICAL_MIN */
+
+/* Item Text */
+.accessibility-text {
+  flex: 1;
+  min-width: 0;
+}
+.accessibility-label {
+  display: none;
+}
+.accessibility-description {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* Item Toggle */
+.accessibility-toggle {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.accessibility-item.active .accessibility-toggle {
+  background: #8b5cf6;
+  border-color: #8b5cf6;
+}
+.accessibility-item.active .accessibility-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Backdrop */
+.accessibility-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1099;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.accessibility-backdrop.active {
+  display: block;
+  opacity: 1;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+  [dir="rtl"] .accessibility-fab {
+    inset-inline-end: max(16px, env(safe-area-inset-right));
+  }
+  .accessibility-fab {
+    inline-size: 48px;
+    block-size: 48px;
+    font-size: 24px;
+  }
+  .accessibility-label {
+    display: none;
+  }
+
+  .accessibility-menu {
+    bottom: 80px;
+    left: 16px;
+    width: calc(100vw - 32px);
+    max-width: none;
+  }
+
+  .accessibility-header {
+    padding: 16px 20px 12px;
+  }
+  .accessibility-header h3 {
+    font-size: 16px;
+  }
+
+  .accessibility-content {
+    padding: 12px;
+  }
+
+  .accessibility-item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .accessibility-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .accessibility-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .accessibility-label {
+    display: none;
+  }
+  .accessibility-description {
+    font-size: 11px;
+  }
+}
+
+/* High Contrast Mode Overrides */
+@media (prefers-contrast: high) {
+  .accessibility-fab {
+    border: 3px solid #000;
+    background: #000;
+    color: #fff;
+  }
+  .accessibility-menu {
+    border: 2px solid #000;
+  }
+  .accessibility-item {
+    border: 1px solid #000;
+  }
+  .accessibility-icon {
+    border: 1px solid #000;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .accessibility-fab,
+  .accessibility-menu,
+  .accessibility-item,
+  .accessibility-close {
+    transition: none;
+  }
+  .accessibility-menu {
+    transform: none !important;
+  }
+}
+
+/* ===== New Accessibility FAB System ===== */
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  z-index: 10000;
+  background: var(--primary-blue);
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus-visible {
+  top: 6px;
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+
+
+.a11y-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.a11y-panel-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.a11y-close {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.a11y-close:hover {
+  background: #f0f0f0;
+}
+
+.a11y-close:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+.a11y-panel-content {
+  padding: 16px;
+}
+
+.a11y-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.a11y-option:last-child {
+  border-bottom: none;
+}
+
+.a11y-option-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--primary-blue);
+  flex-shrink: 0;
+}
+
+.a11y-option-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.a11y-option-text {
+  flex: 1;
+}
+
+.a11y-option-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.a11y-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: #e0e0e0;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.a11y-toggle:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+.a11y-toggle.active {
+  background: var(--primary-blue);
+}
+
+.a11y-toggle-switch {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.a11y-toggle.active .a11y-toggle-switch {
+  transform: translateX(20px);
+}
+
+/* Action Buttons and Links */
+.a11y-button {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a11y-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  width: 100%;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.a11y-link:focus-visible {
+  outline: 3px solid var(--primary-blue);
+  outline-offset: 3px;
+}
+
+.a11y-button:hover {
+  background: var(--secondary-green);
+}
+
+.a11y-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--primary-blue), 0 0 0 4px white, 0 0 0 7px var(--primary-blue);
+}
+
+.a11y-link {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--secondary-green);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.a11y-link:hover {
+  background: var(--primary-blue);
+}
+
+.a11y-link:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--primary-blue), 0 0 0 4px white, 0 0 0 7px var(--primary-blue);
+}
+
+/* Font Size Scaling */
+html.a11y-fs-90 { font-size: 90%; }
+html.a11y-fs-100 { font-size: 100%; }
+html.a11y-fs-112 { font-size: 112.5%; }
+html.a11y-fs-125 { font-size: 125%; }
+html.a11y-fs-150 { font-size: 150%; }
+
+/* Theme Switching - Semantic Tokens */
+html.a11y-theme-light {
+  --a11y-bg: #ffffff;
+  --a11y-fg: #111111;
+  --a11y-link: #0a58ca;
+  --a11y-surface: #ffffff;
+}
+
+html.a11y-theme-light body {
+  background-color: var(--a11y-bg);
+  color: var(--a11y-fg);
+}
+
+html.a11y-theme-light a {
+  color: var(--a11y-link);
+}
+
+html.a11y-theme-light .card,
+html.a11y-theme-light .section,
+html.a11y-theme-light header,
+html.a11y-theme-light footer,
+html.a11y-theme-light nav {
+  background-color: var(--a11y-surface);
+}
+
+html.a11y-theme-dark {
+  --a11y-bg: #0f1115;
+  --a11y-fg: #f1f5f9;
+  --a11y-link: #93c5fd;
+  --a11y-surface: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+html.a11y-theme-dark body {
+  background-color: var(--a11y-bg);
+  color: var(--a11y-fg);
+}
+
+html.a11y-theme-dark a {
+  color: var(--a11y-link);
+}
+
+html.a11y-theme-dark .card,
+html.a11y-theme-dark .section,
+html.a11y-theme-dark header,
+html.a11y-theme-dark footer,
+html.a11y-theme-dark nav {
+  background-color: var(--a11y-surface);
+}
+
+/* Link Underlining */
+html.a11y-underline-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+/* Enhanced Focus */
+html.a11y-focus-ring *:focus-visible {
+  outline: 3px solid var(--primary-blue) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 1px white, 0 0 0 4px var(--primary-blue) !important;
+}
+
+/* Reduced Motion */
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Keyboard Navigation */
+html.a11y-kbd-nav .skip-link {
+  top: 6px;
+}
+
+/* Readable Font */
+html.a11y-readable {
+  font-family: "Noto Sans Hebrew", Arial, "Helvetica", system-ui, sans-serif !important;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+/* Custom Cursors */
+html.a11y-cursor-black,
+html.a11y-cursor-black * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='6' cy='6' r='5' fill='black'/></svg>") 0 0, auto !important;
+}
+
+html.a11y-cursor-white,
+html.a11y-cursor-white * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><circle cx='6' cy='6' r='5' fill='white' stroke='black' stroke-width='1'/></svg>") 0 0, auto !important;
+}
+
+/* RTL Adjustments */
+[dir="rtl"] .accessibility-fab {
+  inset-inline-start: auto;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+}
+
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .accessibility-fab {
+    inset-block-end: calc(96px + 56px + 12px + 120px); /* Adjusted for mobile spacing */
+  }
+
+
+  .a11y-panel-content {
+    padding: 12px;
+  }
+
+  .a11y-option {
+    gap: 8px;
+    padding: 10px 0;
+  }
+}
+
+/* === Footer: unified default (light) + scoped dark only via a11y === */
+
+/* ברירת מחדל לכל העמודים - פוטר לבן עם טקסט שחור */
+footer.footer,
+.footer {
+  background-color: #fff !important;
+  color: #111 !important;
+}
+
+/* קישורים בפוטר יורשים צבע ונגישים ב-hover/focus */
+.footer a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.footer a:hover,
+.footer a:focus-visible {
+  text-decoration: underline !important;
+}
+
+/* נטרול כל הורדות "כהות" ספציפיות לעמוד ההצהרה או כללים מקומיים */
+body.page-accessibility .footer,
+.footer.footer--dark,
+body[class*="page-"] .footer.footer--dark,
+body[class*="accessibility"] .footer {
+  background-color: #fff !important;
+  color: #111 !important;
+}
+
+/* מצב כהה אמיתי — רק כשמופעל דרך a11y */
+html.a11y-theme-dark .footer,
+html.a11y-theme-dark footer.footer {
+  background-color: var(--a11y-bg, #0f1115) !important;
+  color: var(--a11y-fg, #f1f5f9) !important;
+}
+html.a11y-theme-dark .footer a {
+  color: inherit !important;
+}
+
+/* @INLINE_MIGRATED: index.html */
+#anim-force-visible .animated-element,
+#anim-force-visible .animated-element.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+/* @END_INLINE_MIGRATED */
+
+/* @RESTORE_VISIBILITY_TEMP */
+.animated-element,
+.animated-element.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+/* @END_RESTORE_VISIBILITY_TEMP */
+
+/* @CONTACT_SUBTITLE_CENTER */
+/* Precise centering for contact section subtitle in homepage */
+/* Targets: #contact-section .section-header p */
+
+#contact-section .section-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+#contact-section .section-header h2 {
+  display: block;
+}
+
+#contact-section .section-header p {
+  display: block;
+  margin-inline: auto;
+  text-align: center;
+}
+/* @END_CONTACT_SUBTITLE_CENTER */
+
+/* @FOOTER_COPY_CANONICAL */
+/* Canonical centering for footer copyright across all pages */
+/* Targets: .footer-bottom and its child elements */
+
+.footer-bottom {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.footer-bottom p,
+.footer-bottom span {
+  display: block;
+  margin-inline: auto;
+  text-align: center;
+}
+/* @END_FOOTER_COPY_CANONICAL */
+
+
+
+
+/* @END_A11Y_FAB_LOCK */
+
+/* @END_A11Y_FAB_LOCK */
+
+/* סוללות הפיצ'רים – מינימליות ולא פולשות */
+
+/* הדגשת קישורים */
+.a11y-underline-links a, .a11y-underline-links a *{text-decoration:underline!important}
+
+/* ניגודיות גבוהה (שחור-לבן) – רק בסיסי כדי לא לשבור עיצוב */
+.a11y-contrast body{background:#000!important;color:#fff!important}
+
+/* ביטול הנפשות */
+.a11y-no-motion *, .a11y-no-motion *::before, .a11y-no-motion *::after{animation:none!important;transition:none!important}
+
+/* הדגשת גופן (מרווחים קלים) */
+.a11y-emphasize-font body{letter-spacing:.02em;word-spacing:.04em}
+
+/* גופן קריא */
+.a11y-readable-font body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important}
+
+/* הדגשת כותרות */
+.a11y-headings h1, .a11y-headings h2, .a11y-headings h3, .a11y-headings h4, .a11y-headings h5, .a11y-headings h6{
+  outline:2px solid rgba(0,216,255,.35); border-radius:6px; padding:2px 6px;
+}
+
+/* ניווט מקלדת – הדגשת פוקוס */
+.a11y-focus a, .a11y-focus button, .a11y-focus input, .a11y-focus select, .a11y-focus textarea, .a11y-focus [tabindex]{
+  outline:3px solid var(--primary-blue,#00D8FF)!important; outline-offset:2px!important;
+}
+
+/* סמן */
+.a11y-cursor-white body{cursor:crosshair}
+.a11y-cursor-black body{cursor:default}
+/* @END_A11Y_FIX_FINAL_UI */
+
+
+/* הדגשת קישורים */
+.a11y-underline-links a, .a11y-underline-links a *{text-decoration:underline !important}
+
+/* ניגודיות גבוהה (שחור-לבן) – בסיסי כדי לא לשבור עיצוב */
+.a11y-contrast body{background:#000 !important;color:#fff !important}
+
+/* ביטול הנפשות */
+.a11y-no-motion *, .a11y-no-motion *::before, .a11y-no-motion *::after{animation:none !important; transition:none !important}
+
+/* הדגשת גופן (מרווחים קלים) */
+.a11y-emphasize-font body{letter-spacing:.02em; word-spacing:.04em}
+
+/* גופן קריא */
+.a11y-readable-font body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important}
+
+/* הדגשת כותרות */
+.a11y-headings h1, .a11y-headings h2, .a11y-headings h3, .a11y-headings h4, .a11y-headings h5, .a11y-headings h6{outline:2px solid rgba(0,216,255,.35);border-radius:6px;padding:2px 6px}
+
+/* ניווט מקלדת – הדגשת פוקוס */
+.a11y-focus a, .a11y-focus button, .a11y-focus input, .a11y-focus select, .a11y-focus textarea, .a11y-focus [tabindex]{outline:3px solid var(--primary-blue,#00D8FF) !important;outline-offset:2px !important}
+
+/* סמן */
+.a11y-cursor-white body{cursor:crosshair}
+.a11y-cursor-black body{cursor:default}
+/* @END_A11Y_MIN_CLEAN_UI */
+
+
+
+/* הדגשת קישורים */
+.a11y-underline-links a, .a11y-underline-links a *{text-decoration:underline !important}
+
+/* ניגודיות גבוהה – בסיסי ולא פולשני */
+.a11y-contrast body{background:#000 !important;color:#fff !important}
+
+/* ביטול הנפשות */
+.a11y-no-motion *, .a11y-no-motion *::before, .a11y-no-motion *::after{animation:none !important; transition:none !important}
+
+/* הדגשת גופן */
+.a11y-emphasize-font body{letter-spacing:.02em; word-spacing:.04em}
+
+/* גופן קריא */
+.a11y-readable-font body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important}
+
+/* הדגשת כותרות */
+.a11y-headings h1, .a11y-headings h2, .a11y-headings h3, .a11y-headings h4, .a11y-headings h5, .a11y-headings h6{
+  outline:2px solid rgba(0,216,255,.35); border-radius:6px; padding:2px 6px;
+}
+
+/* ניווט מקלדת – הדגשת פוקוס */
+.a11y-focus a, .a11y-focus button, .a11y-focus input, .a11y-focus select, .a11y-focus textarea, .a11y-focus [tabindex]{
+  outline:3px solid var(--primary-blue,#00D8FF) !important; outline-offset:2px !important;
+}
+
+/* סמן */
+.a11y-cursor-white body{cursor:crosshair}
+.a11y-cursor-black body{cursor:default}
+/* @END_A11Y_FIX_FINAL_UI */
+
+
+
+/* הדגשת קישורים */
+.a11y-underline-links a, .a11y-underline-links a *{text-decoration:underline !important}
+
+/* ניגודיות גבוהה (שחור-לבן) – בסיסי כדי לא לשבור עיצוב */
+.a11y-contrast body{background:#000 !important;color:#fff !important}
+
+/* ביטול הנפשות */
+.a11y-no-motion *, .a11y-no-motion *::before, .a11y-no-motion *::after{animation:none !important; transition:none !important}
+
+/* הדגשת גופן (מרווחים קלים) */
+.a11y-emphasize-font body{letter-spacing:.02em; word-spacing:.04em}
+
+/* גופן קריא */
+.a11y-readable-font body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif !important}
+
+/* הדגשת כותרות */
+.a11y-headings h1, .a11y-headings h2, .a11y-headings h3, .a11y-headings h4, .a11y-headings h5, .a11y-headings h6{outline:2px solid rgba(0,216,255,.35);border-radius:6px;padding:2px 6px}
+
+/* ניווט מקלדת – הדגשת פוקוס */
+.a11y-focus a, .a11y-focus button, .a11y-focus input, .a11y-focus select, .a11y-focus textarea, .a11y-focus [tabindex]{outline:3px solid var(--primary-blue,#00D8FF) !important;outline-offset:2px !important}
+
+/* סמן */
+.a11y-cursor-white body{cursor:crosshair}
+.a11y-cursor-black body{cursor:default}
+/* @END_A11Y_MIN_CLEAN_UI */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* === /A11Y: link highlight + contrast v2 === */
+
+/* === A11Y link marker + contrast v3 (2025-09-07) — start === */
+/* 1) הדגשת קישורים: להרים את המרקור הצהוב כך שישב על הטקסט */
+html.a11y-underline-links :where(a){
+  background-image: linear-gradient(transparent 45%, rgba(255,235,59,.95) 0) !important;
+  background-repeat: no-repeat; background-size: 100% 100%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* 2) ניגודיות גבוהה: טקסט לבן, רקעים כהים גם בקופסאות לבנות; קישורים לא תמיד צהובים */
+html.a11y-contrast{ filter:none !important; color-scheme: dark; background:#000 !important; color:#fff !important; }
+html.a11y-contrast :where(section,header,footer,main,aside,article,nav,.container,.section,.card,.box,.panel,.feature,.service-card,.contact,.form,.footer,.hero){
+  background:#000 !important; color:#fff !important;
+}
+html.a11y-contrast :where(a){ color:inherit !important; text-decoration:underline !important; }
+html.a11y-contrast :where(a:hover,a:focus){ color:#ffeb3b !important; }
+html.a11y-contrast :where(button,.btn,input,select,textarea){ background:#111 !important; color:#fff !important; border-color:#666 !important; }
+html.a11y-contrast ::placeholder{ color:#ddd !important }
+/* === /A11Y link marker + contrast v3 === */
+
+/* === A11Y contrast comfort palette v1 (2025-09-07) — start === */
+html.a11y-contrast{
+  --hc-bg:#0d1117; --hc-surface:#161b22; --hc-text:#f6f8fa;
+  --hc-link:var(--primary-blue,#00D8FF); --hc-border:#2d333b;
+  background:var(--hc-bg) !important; color:var(--hc-text) !important; color-scheme:dark;
+}
+html.a11y-contrast :where(section,header,footer,main,aside,article,nav,.container,.section,.card,.box,.panel,.feature,.service-card,.contact,.form,.footer,.hero){
+  background:var(--hc-surface) !important; color:var(--hc-text) !important; border-color:var(--hc-border) !important;
+}
+html.a11y-contrast :where(a){ color:var(--hc-link) !important; text-decoration:underline !important }
+html.a11y-contrast :where(a:hover,a:focus){ text-decoration-thickness:2px }
+html.a11y-contrast :where(button,.btn,input,select,textarea){ background:var(--hc-surface) !important; color:var(--hc-text) !important; border-color:var(--hc-border) !important }
+html.a11y-contrast ::placeholder{ color:#a7b0bd !important }
+html.a11y-contrast :where(img,video,svg,canvas,iframe){ filter:none !important }
+/* ביטול מרקר צהוב בתוך מצב ניגודיות, כדי לא לצבוע יתר על המידה */
+html.a11y-contrast.a11y-underline-links :where(a){ background-image:none !important }
+/* === /A11Y contrast comfort palette v1 === */
+
+/* === A11Y hard B/W contrast + no-motion v4 (2025-09-07) — start === */
+/* High Contrast: force TRUE black background + white text on (almost) everything */
+html.a11y-contrast, html.a11y-contrast body,
+html.a11y-contrast :where(*):not(img):not(video):not(svg):not(canvas):not(iframe){
+  background:#000 !important; color:#fff !important; border-color:#fff !important;
+}
+html.a11y-contrast :where(a){ color:inherit !important; text-decoration:underline !important } /* לא צובע צהוב */
+html.a11y-contrast ::placeholder{ color:#ddd !important }
+
+/* No-motion: בטל אנימציות/מעברים וגם טרנספורמים על מצבי אינטראקציה */
+html.a11y-no-motion *, html.a11y-no-motion *::before, html.a11y-no-motion *::after{
+  animation:none !important; transition:none !important;
+}
+html.a11y-no-motion{ scroll-behavior:auto !important }
+html.a11y-no-motion :where(a,button,[role="button"],.btn,#fab-whatsapp,.fab-whatsapp,.fab-call,.accessibility-fab):is(:hover,:focus,:active){
+  transform:none !important; box-shadow:none !important;
+}
+/* === /A11Y hard B/W contrast + no-motion v4 === */
+
+/* === A11Y keyboard focus + solid buttons v1 (2025-09-07) — start === */
+/* 1) ניווט מקלדת: טבעת פוקוס רק על האלמנט שבפוקוס (לא על כולם) */
+html.a11y-focus :where(a,button,input,select,textarea,[tabindex]):not([tabindex="-1"]){outline:none !important}
+html.a11y-focus :where(a,button,input,select,textarea,[tabindex]):focus{outline:none !important}
+html.a11y-focus :where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px dashed var(--primary-blue,#00D8FF) !important; outline-offset:2px
+}
+
+/* 2) לשמור כפתורים מוצקים ב-HC וב-No-Motion (לא שקופים ב-hover) */
+html.a11y-contrast :where(button,.btn,[role="button"],a.btn,a.button,.cta){
+  background:#000 !important; color:#fff !important; border-color:#fff !important
+}
+html.a11y-contrast :where(button,.btn,[role="button"],a.btn,a.button,.cta):is(:hover,:focus,:active){
+  background:#000 !important; color:#fff !important; border-color:#fff !important; opacity:1 !important; box-shadow:none !important
+}
+html.a11y-no-motion :where(a,button,[role="button"],.btn):is(:hover,:focus){opacity:1 !important}
+/* === /A11Y keyboard focus + solid buttons v1 === */
+
+/* === Lean: CTA solidity + service image neon v1 (2025-09-07) — start === */
+/* A) CTA (e.g., "השארת פרטים") — keep solid on hover/focus */
+:where(.btn,.button,.cta,[data-cta]):is(:hover,:focus){ opacity:1 !important; filter:none !important }
+
+/* B) Service page ("אוסמוזה הפוכה") — neon frame + slight downscale */
+.figure-center img{
+  outline:3px solid var(--primary-blue,#00D8FF);
+  box-shadow:0 0 10px rgba(0,216,255,.55), 0 0 26px rgba(0,216,255,.3);
+  border-radius:12px; max-width:min(560px,92%); height:auto;
+}
+/* === /Lean v1 === */
+
+/* === CTA white hover + service image center v2 (2025-09-07) — start === */
+/* 1) Home CTA "השארת פרטים": white hover (targeting a.btn.btn-primary found in index.html) */
+a.btn.btn-primary:is(:hover,:focus){
+  background:#fff !important;
+  color:var(--primary-blue,#00D8FF) !important;
+  border-color:var(--primary-blue,#00D8FF) !important;
+  opacity:1 !important; filter:none !important;
+}
+
+/* 2) Service page image center (using .figure-center wrapper found in osmosis.html) */
+.figure-center{ text-align:center !important }
+.figure-center img{ display:inline-block; margin-inline:auto !important; }
+/* === /CTA + image v2 === */
+
+/* === Service "osmosis" center text under image v1 (2025-09-07) — start === */
+.figure-center + .service-content h2.service-subtitle{
+  text-align:center !important; margin:12px auto 6px !important;
+}
+.figure-center + .service-content h2.service-subtitle + p{
+  text-align:center !important; margin-inline:auto !important; max-width:65ch;
+}
+/* === /osmosis v1 === */
+
+
+/* === Hero buttons micro-animations + dedupe helper v1 (2025-09-07) — start === */
+/* "צרו קשר" button - soften existing hover animation */
+a.btn.btn-hero-contact.animated-element {
+  transition: none;
+}
+a.btn.btn-hero-contact.animated-element:is(:hover,:focus-visible) {
+  opacity: 1 !important; filter: none !important;
+}
+
+/* "השארת פרטים" button - add gentle hover animation */
+a.btn.btn-primary.animated-element {
+  transition: none;
+}
+a.btn.btn-primary.animated-element:is(:hover,:focus-visible) {
+  opacity: 1 !important; filter: none !important; /* למנוע שקיפות */
+}
+/* === /Hero buttons micro-animations v1 === */
+html{font-size:calc(100% * var(--a11y-scale));}
+
+/* WA TEASER — RIGHT side near WA FAB; nicer copy styling; z-index below dialogs */
+.wa-teaser{ position:fixed; z-index:1102; display:none; padding:10px 14px; background:var(--bg-light); color:inherit; border-radius:12px; box-shadow:0 10px 24px rgba(0,0,0,.18);
+  border-inline-start:4px solid var(--brand-blue);
+  inset-block-end:calc(var(--fab-edge-desktop) + var(--fab-size) + var(--fab-gap-desktop) + 8px);
+  inset-inline-end:calc(var(--fab-edge-desktop) + var(--fab-size) + 12px);
+  max-inline-size:260px; line-height:1.35; }
+.wa-teaser.is-open{ display:block }
+.wa-teaser .wa-teaser-close{ position:absolute; inset-inline-end:6px; inset-block-start:6px; inline-size:28px; block-size:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid currentColor; background:transparent; cursor:pointer }
+@media(max-width:600px){
+  .wa-teaser{ inset-block-end:calc(var(--fab-edge-mobile) + var(--fab-size) + var(--fab-gap-mobile) + 8px); inset-inline-end:calc(var(--fab-edge-mobile) + var(--fab-size) + 12px); }
+}
+
+/* === chooser-right v1 — start === */
+.call-chooser{
+  position:fixed; z-index:1202; display:none;
+  width:min(90vw,360px); max-height:none; overflow:visible;
+  background:var(--bg-light); border-radius:16px; box-shadow:0 20px 45px rgba(0,0,0,.25);
+  inset-block-end:calc(var(--fab-edge-desktop) + 8px);
+  inset-inline-end:calc(var(--fab-edge-desktop) + var(--fab-size) + 8px);
+  inset-inline-start:auto;
+}
+.call-chooser.is-open{ display:block }
+@media (max-width:600px){
+  .call-chooser{
+    inset-block-end:calc(var(--fab-edge-mobile) + 8px);
+    inset-inline-end:calc(var(--fab-edge-mobile) + var(--fab-size) + 8px);
+    inset-inline-start:auto;
+  }
+}
+/* === /chooser-right === */
+
+/* === chooser-rtl-right v1 — start === */
+html[dir="rtl"] .call-chooser{
+  inset-inline-start: calc(var(--fab-edge-desktop) + var(--fab-size) + 8px);
+  inset-inline-end: auto;
+}
+@media (max-width:600px){
+  html[dir="rtl"] .call-chooser{
+    inset-inline-start: calc(var(--fab-edge-mobile) + var(--fab-size) + 8px);
+    inset-inline-end: auto;
+  }
+}
+/* === /chooser-rtl-right === */
+
+/* === wa-teaser-rtl-right v1 — start === */
+html[dir="rtl"] .wa-teaser{ inset-inline-start:calc(var(--fab-edge-desktop) + var(--fab-size) + 12px); inset-inline-end:auto }
+html[dir="rtl"] .wa-teaser .wa-teaser-close{ inset-inline-start:6px; inset-inline-end:auto }
+@media (max-width:600px){ html[dir="rtl"] .wa-teaser{ inset-inline-start:calc(var(--fab-edge-mobile) + var(--fab-size) + 12px); inset-inline-end:auto }}
+/* === /wa-teaser-rtl-right === */
